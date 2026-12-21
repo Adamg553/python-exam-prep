@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הכנה למבחן פייתון</title>
+
+
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div><h1>מבוא למדעי המחשב · הכנה למבחן</h1>
+    <div class="sub">ארבע השאלות של המבחן, אחת אחת, ואז מבחנים מלאים. המבחן: תחילת פברואר 2027.</div>
+    <span class="chip" id="pyChip"><b></b><span>טוען פייתון…</span></span></div>
+  <div class="prog">
+    <div class="prog-row"><span>התקדמות</span><span id="progTxt"></span></div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div class="prog-row" style="margin-top:8px;font-size:13px;opacity:.95"><span id="progWeek"></span></div>
+    <div class="bk"><button id="bkOut">שמור גיבוי</button><button id="bkIn">טען גיבוי</button><input id="bkFile" type="file" accept=".json,application/json" hidden><span id="bkMsg" role="status">ההתקדמות נשמרת בדפדפן הזה</span></div>
+  </div>
+</div></header>
+<nav class="tabs" aria-label="ניווט"><div class="tabs-in" id="tabs"></div></nav>
+
+<main id="view"><p>טוען…</p></main>
+
+
+
+
+
+<button class="fab" id="fab" aria-haspopup="dialog">חיפוש מושג</button>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="חיפוש מושג"><div class="dlg-in">
+  <input id="q" type="search" placeholder="הקלד מושג: שארית, elif, f-string…" autocomplete="off">
+  <div class="dlg-l" id="ql"></div>
+</div></div>
+
+<script src="js/01-data-while.js"></script>
+<script src="js/02-functions.js"></script>
+<script src="js/03-strings.js"></script>
+<script src="js/04-lists.js"></script>
+<script src="js/05-matrices.js"></script>
+<script src="js/06-dicts-recursion-exams.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

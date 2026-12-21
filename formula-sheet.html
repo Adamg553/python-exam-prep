@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang=he dir=rtl><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>דף נוסחאות למבחן פייתון</title>
+<link rel=stylesheet href="css/fonts.css">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#171312);--ink:light-dark(#111,#f1ebe8);--ac:light-dark(#8a1f11,#ff9c8a);--line:light-dark(#bbb,#554b48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}main{max-width:1240px;margin:auto;padding:0 16px 48px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.08;margin:24px 0 6px;font-weight:800}h2{font-size:26px;line-height:1.2;margin:40px 0 8px}p{max-width:68ch;margin:.4em 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}nav a{color:#fff;background:#8a1f11;border-radius:4px;padding:10px 14px;min-height:44px;text-decoration:none;font-weight:700}nav a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+.pg{direction:rtl;font-family:Assistant,Arial,sans-serif;color:#000;background:#fff}
+.pg header{display:flex;align-items:baseline;gap:8px;border-bottom:1.6pt solid #000;padding-bottom:2px}
+.pg header b{font-size:1.75em;font-weight:800}.pg header em{font-style:normal;font-weight:700;background:#000;color:#fff;padding:0 .5em;border-radius:3px}
+.pg header span{margin-inline-start:auto}
+.pg h3{margin:0 0 .12em;font-size:1.1em;line-height:1.2;font-weight:800;break-after:avoid}
+.pg section{break-inside:avoid;border-top:.5pt solid #777;padding:.22em 0 .34em}
+.pg pre{direction:ltr;text-align:left;margin:0;font:1em/1.1 Inconsolata,monospace;font-weight:500;white-space:pre}
+.pg pre i{font-style:normal;color:#8a1f11}.pg pre b{font-weight:800}
+.pg table{width:100%;border-collapse:collapse;line-height:1.1}.pg td{padding:.06em .25em;vertical-align:top;border-bottom:.3pt solid #ccc}
+.pg .x{font-family:Inconsolata,monospace;font-size:1.04em;font-weight:500;text-align:left}.pg .k .x:first-child{font-weight:800}
+.pg .k .x:first-child,.pg .m .x{white-space:nowrap}.pg .m td.h{width:40%}.pg .w td:first-child{width:40%}
+.pg .h{text-align:right;direction:rtl}.pg bdi{font-family:Inconsolata,monospace;font-size:1.03em;font-weight:600}
+.pg ul{margin:0;padding:0 1em 0 0;line-height:1.16}.pg li .h{display:inline}.pg li::marker{content:"▪ "}
+.pg .m{border:1.4pt solid #8a1f11;border-radius:3px;padding:.2em .35em;margin:.2em 0;background:#fdf1ee}.pg .m h3{color:#8a1f11}
+.pg .t{background:#eee;padding:.25em .45em .3em;border:0;border-radius:3px;margin:.15em 0}
+
+.pg .n{box-sizing:border-box;border:1pt dashed #777;border-radius:3px;padding:.25em .45em;height:var(--n,12mm);background:repeating-linear-gradient(#fff 0 6.6mm,#bbb 6.6mm 6.75mm)}.pg .n h3{background:#fff;display:inline-block;color:#444;font-weight:700}
+.pg{font-size:15px;line-height:1.3;padding:14px;border:1px solid var(--line);border-radius:4px;margin-bottom:28px;scroll-margin-top:12px}.pg header{flex-wrap:wrap}.pg h3{font-size:17px}.pg pre,.pg .x{font-size:15px;line-height:1.2}.pg pre{overflow-x:auto}
+.cols{columns:340px;column-gap:22px;margin-top:8px}.pg .n{display:none}.pg td{padding:3px 4px}
+.plan{border-collapse:collapse;width:100%}.plan td,.plan th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:start;vertical-align:top}.plan th{color:var(--ac)}ol li,.r li{margin:.35em 0;max-width:68ch}
+@media(max-width:600px){.plan thead{display:none}.plan tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.plan td{display:block;border:0;padding:2px 0}.plan td:first-child{font-weight:800;color:var(--ac)}}
+</style></head><body><main>
+<h1>דף נוסחאות למבחן פייתון</h1><p>גרסה 1.4, 20.12.2026. ארבעה צדדים, צד לכל שאלה במבחן. יושבים על שאלה 3? פותחים את צד 3.</p>
+<nav><a href="#p1">1 רקורסיה</a><a href="#p2">2 מחרוזות</a><a href="#p3">3 רשימות ומטריצות</a><a href="#p4">4 מילונים</a><a href="#plan">התוכנית</a></nav>
+<article class=pg id=p1><header><b>שאלה 1: רקורסיה</b><em>20 נק'</em><span>וגם: הפתיחה והבדיקות של כל שאלה</span></header><div class=cols><section class=t><h3>רגע לפני שכותבים, בכל שאלה</h3><ul><li><span class=h>מה מחזירים: מספר, אינדקס, ערך, רשימה, מילון או <bdi>True/False</bdi>?</span></li><li><span class=h>מה מחזירים כשריק, כשלא נמצא ובשוויון?</span></li><li><span class=h>מה אסור: לולאה, מחרוזת, חיתוך, שינוי המקור?</span></li><li><span class=h>יש סעיף ב'? הוא חייב לקרוא לסעיף א'. מותר להניח שא' עובד, גם אם לא פתרת אותו.</span></li><li><span class=h>לא משנים שם או מספר פרמטרים. פונקציית עזר מותרת.</span></li></ul></section><section class=c><h3>שלד קובץ</h3><pre><b>def solve</b>(lst):
+    return len(lst)
+
+<b>def main</b>():  <i># tests ONLY here</i>
+    print(solve([1, 2, 2]))  <i># 3</i>
+    print(solve([]))  <i># edge: empty</i>
+    print(solve([7]))  <i># edge: one item</i>
+
+if __name__ == &quot;__main__&quot;:
+    main()</pre></section><section class="k"><h3>עם מה מתחילים (לפני הלולאה)</h3><table dir=ltr><tr><td class=x dir=ltr>count / sum</td><td class=x dir=ltr>0</td></tr><tr><td class=x dir=ltr>product</td><td class=x dir=ltr>1</td></tr><tr><td class=x dir=ltr>str, list, dict</td><td class=x dir=ltr>&#x27;&#x27;  []  {}</td></tr><tr><td class=x dir=ltr>not found</td><td class=x dir=ltr>-1</td></tr><tr><td class=x dir=ltr>max / min</td><td class=x dir=ltr>lst[0], never 0</td></tr><tr><td class=x dir=ltr>exists?</td><td class=x dir=ltr>False → True</td></tr><tr><td class=x dir=ltr>all ok?</td><td class=x dir=ltr>True → False</td></tr><tr><td class=x dir=ltr>run length</td><td class=x dir=ltr>1, reset to 1</td></tr></table></section><section class="m"><h3>הבאגים שלי: לעבור עליהם לפני &quot;בדיקה&quot;</h3><table dir=rtl><tr><td class=h><bdi>return</bdi> יוצא אחרי סיבוב אחד</td><td class=x dir=ltr>return after the for</td></tr><tr><td class=h>שכחתי רשימה ריקה</td><td class=x dir=ltr>if len(lst) == 0:</td></tr><tr><td class=h>האינדקס מהסוף</td><td class=x dir=ltr>lst[len(lst) - 1 - i]</td></tr><tr><td class=h>עברתי על ערכים ורציתי מיקום</td><td class=x dir=ltr>for i in range(len(lst))</td></tr><tr><td class=h>הוספה לרשימה, בלי <bdi>+=</bdi></td><td class=x dir=ltr>res.append(x)</td></tr><tr><td class=h><bdi>append</bdi> מחזיר <bdi>None</bdi></td><td class=x dir=ltr>not: res = res.append(x)</td></tr><tr><td class=h>משתנה בשם מובנה</td><td class=x dir=ltr>not: max = 0, sum = 0</td></tr><tr><td class=h>הלולאה דורסת פרמטר</td><td class=x dir=ltr>f(s, ch): for c in s</td></tr><tr><td class=h>קידום רק ב-<bdi>else</bdi>, לא נעצר</td><td class=x dir=ltr>n //= 10 out of the if</td></tr><tr><td class=h>מספר שלילי לא נעצר</td><td class=x dir=ltr>n = abs(n) first</td></tr><tr><td class=h>אפס נותן <bdi>0</bdi> סיבובים</td><td class=x dir=ltr>if n == 0: first</td></tr><tr><td class=h>שיא בלי הערך שלו</td><td class=x dir=ltr>best = cnt; val = x</td></tr><tr><td class=h>הרצף האחרון נעלם</td><td class=x dir=ltr>append after loop too</td></tr><tr><td class=h>דילוג על תו אחד במקום על כל x</td><td class=x dir=ltr>pos + len(x), not + 1</td></tr><tr><td class=h>בדיקת "לא נמצא"</td><td class=x dir=ltr>if x not in lst:</td></tr><tr><td class=h>סוגריים מיותרים</td><td class=x dir=ltr>pairs = f(lst)</td></tr><tr><td class=h>נקודתיים מיותרות</td><td class=x dir=ltr>only: if for while def</td></tr></table></section><section class=t><h3>רקורסיה בשלוש שאלות</h3><ul><li><span class=h>עצירה: מה הקלט הכי קטן, ומה התשובה שלו?</span></li><li><span class=h>צעד: מה עושים עם איבר אחד בלבד (ספרה, תא, תו)?</span></li><li><span class=h>קריאה: אותה פונקציה על קלט קטן יותר, עם <bdi>return</bdi> לפניה.</span></li><li><span class=h>מניחים שהקריאה הקטנה כבר מחזירה תשובה נכונה, ורק מחברים אליה את האיבר שלי.</span></li></ul></section><section class=c><h3>ספרות: סכום / ספירה</h3><pre><b>def sum_digits</b>(n):
+    if n &lt; 10:  <i># one digit: stop</i>
+        return n
+    return n % 10 + sum_digits(n // 10)
+
+<b>def count_d</b>(n, d):  <i># how many times d</i>
+    here = 1 if n % 10 == d else 0
+    if n &lt; 10:
+        return here
+    return here + count_d(n // 10, d)</pre></section><section class=c><h3>איך עוקבים על דף</h3><pre>sum_digits(352)
+<i># 2 + sum_digits(35)</i>
+<i>#     5 + sum_digits(3)</i>
+<i>#         3             &lt;- stop, go back up</i>
+<i># 2 + (5 + 3) = 10</i></pre></section><section class=c><h3>ספרות: בניית מספר, אותו סדר</h3><pre><b>def keep_big</b>(n):  <i># keep digits &gt; 4</i>
+    if n == 0:
+        return 0
+    <i># left part first</i>
+    rest = keep_big(n // 10)
+    d = n % 10
+    if d &gt; 4:  <i># &lt;- your condition</i>
+        return rest * 10 + d
+    return rest
+<i># keep_big(1627) -&gt; 67</i></pre></section><section class=c><h3>ספרות: כן / לא</h3><pre><b>def has_digit</b>(n, d):
+    if n % 10 == d:
+        return True
+    if n &lt; 10:  <i># last digit, no match</i>
+        return False
+    return has_digit(n // 10, d)
+
+<b>def alternating</b>(n):  <i># even-odd-even...</i>
+    if n &lt; 10:
+        return True
+    if n % 2 == n // 10 % 2:  <i># same parity</i>
+        return False
+    return alternating(n // 10)</pre></section><section class=c><h3>רשימה בלי חיתוך: עזר עם אינדקס, O(n)</h3><pre><b>def total</b>(lst):  <i># signature is given</i>
+    return total_rec(lst, 0)
+
+<b>def total_rec</b>(lst, i):
+    if i == len(lst):  <i># past the end</i>
+        return 0
+    return lst[i] + total_rec(lst, i + 1)</pre></section><section class=c><h3>רשימה: ספירה לפי תנאי</h3><pre><b>def count_pos</b>(lst, i):
+    if i == len(lst):
+        return 0
+    here = 1 if lst[i] &gt; 0 else 0
+    return here + count_pos(lst, i + 1)</pre></section><section class=c><h3>רשימה: שכנים (עוצרים תא אחד קודם)</h3><pre><b>def count_up</b>(lst, i):  <i># lst[i] &lt; lst[i+1]</i>
+    <i># no right neighbor</i>
+    if i &gt;= len(lst) - 1:
+        return 0
+    here = 1 if lst[i] &lt; lst[i + 1] else 0
+    return here + count_up(lst, i + 1)</pre></section><section class=c><h3>רשימה: מקסימום / בניית רשימה</h3><pre><b>def max_rec</b>(lst, i):  <i># lst is not empty</i>
+    if i == len(lst) - 1:
+        return lst[i]
+    rest = max_rec(lst, i + 1)
+    if lst[i] &gt; rest:
+        return lst[i]
+    return rest
+
+<b>def evens</b>(lst, i):
+    if i == len(lst):
+        return []
+    rest = evens(lst, i + 1)
+    if lst[i] % 2 == 0:
+        return [lst[i]] + rest
+    return rest</pre></section><section class=c><h3>שני קצוות: פלינדרום / היפוך במקום</h3><pre><i># is_pal(s, 0, len(s)-1)</i>
+<b>def is_pal</b>(s, i, j):
+    if i &gt;= j:
+        return True
+    if s[i] != s[j]:
+        return False
+    return is_pal(s, i + 1, j - 1)
+
+<i># changes lst, no return</i>
+<b>def flip</b>(lst, i, j):
+    if i &lt; j:
+        lst[i], lst[j] = lst[j], lst[i]
+        flip(lst, i + 1, j - 1)</pre></section><section class=c><h3>מחרוזת</h3><pre><b>def rev</b>(s):  <i># s[1:] = all but first</i>
+    if s == &#x27;&#x27;:
+        return &#x27;&#x27;
+    return rev(s[1:]) + s[0]
+
+<b>def show</b>(s, i):  <i># print order</i>
+    if i &lt; len(s):
+        print(s[i])  <i># before call: forward</i>
+        <i># print after: backward</i>
+        show(s, i + 1)</pre></section><section class=c><h3>שתי קריאות / רשימת מחרוזות</h3><pre><b>def fib</b>(n):
+    if n &lt;= 2:
+        return 1
+    return fib(n - 1) + fib(n - 2)
+
+<b>def count_all</b>(words, ch, i):
+    if i == len(words):
+        return 0
+    return words[i].count(ch) + \
+           count_all(words, ch, i + 1)</pre></section><section class="w"><h3>באגים ברקורסיה</h3><table dir=rtl><tr><td class=h>מוחזר <bdi>None</bdi></td><td class=h>חסר <bdi>return</bdi> לפני הקריאה</td></tr><tr><td class=x dir=ltr>RecursionError</td><td class=h>הקלט לא קטן, או שאין עצירה</td></tr><tr><td class=x dir=ltr>IndexError</td><td class=h>העצירה מאוחרת בתא אחד</td></tr><tr><td class=h>המונה מתאפס</td><td class=h>לא סופרים במשתנה, מחברים ל-<bdi>here</bdi></td></tr><tr><td class=h>ניקוד יורד</td><td class=h>לולאה = <bdi>0</bdi>. חיתוך בכל קריאה = לא <bdi>O(n)</bdi></td></tr></table></section><section class=n><h3>היה חסר לי: להוסיף בגרסה הבאה</h3></section></div></article><article class=pg id=p2><header><b>שאלה 2: מחרוזות</b><em>15 נק'</em><span>וגם: מספרים, ספרות ו-range</span></header><div class=cols><section class=t><h3>הכלל של שאלה 2</h3><ul><li><span class=h>להשתמש בפונקציות המובנות. פתרון ידני בלולאות מקבל רק חלק מהנקודות.</span></li><li><span class=h>מחרוזת לא משתנה. כל מתודה מחזירה חדשה, אז חייבים לשמור אותה.</span></li></ul></section><section class="k"><h3>מתודות: מה הן מחזירות</h3><table dir=ltr><tr><td class=x dir=ltr>s.split()</td><td class=x dir=ltr>list of words</td></tr><tr><td class=x dir=ltr>s.split(&#x27;,&#x27;)</td><td class=x dir=ltr>list, by separator</td></tr><tr><td class=x dir=ltr>s.split(&#x27;\n&#x27;)</td><td class=x dir=ltr>list of lines</td></tr><tr><td class=x dir=ltr>&#x27;-&#x27;.join(lst)</td><td class=x dir=ltr>str, lst of str!</td></tr><tr><td class=x dir=ltr>s.strip()</td><td class=x dir=ltr>cut end spaces</td></tr><tr><td class=x dir=ltr>s.strip(&#x27;.,!&#x27;)</td><td class=x dir=ltr>cut these at ends</td></tr><tr><td class=x dir=ltr>s.lstrip()</td><td class=x dir=ltr>left. rstrip: right</td></tr><tr><td class=x dir=ltr>s.replace(a, b)</td><td class=x dir=ltr>all; b=&#x27;&#x27; deletes</td></tr><tr><td class=x dir=ltr>x in s</td><td class=x dir=ltr>True / False</td></tr><tr><td class=x dir=ltr>s.find(x)</td><td class=x dir=ltr>first index, or -1</td></tr><tr><td class=x dir=ltr>s.find(x, i)</td><td class=x dir=ltr>same, from i on</td></tr><tr><td class=x dir=ltr>s.rfind(x)</td><td class=x dir=ltr>last index, or -1</td></tr><tr><td class=x dir=ltr>s.count(x)</td><td class=x dir=ltr>no overlaps!</td></tr><tr><td class=x dir=ltr>s.startswith(x)</td><td class=x dir=ltr>True / False</td></tr><tr><td class=x dir=ltr>s.endswith(x)</td><td class=x dir=ltr>True / False</td></tr><tr><td class=x dir=ltr>s.upper()  s.lower()</td><td class=x dir=ltr>all big / small</td></tr><tr><td class=x dir=ltr>s.capitalize()</td><td class=x dir=ltr>Hello world</td></tr><tr><td class=x dir=ltr>s.title()</td><td class=x dir=ltr>Hello World</td></tr><tr><td class=x dir=ltr>s.isdigit()</td><td class=x dir=ltr>digits, &#x27;&#x27;→False</td></tr><tr><td class=x dir=ltr>s.isalpha()</td><td class=x dir=ltr>only letters</td></tr><tr><td class=x dir=ltr>s.isalnum()</td><td class=x dir=ltr>letters or digits</td></tr><tr><td class=x dir=ltr>s.isspace()</td><td class=x dir=ltr>only spaces</td></tr><tr><td class=x dir=ltr>s.isupper()</td><td class=x dir=ltr>same: islower()</td></tr><tr><td class=x dir=ltr>s.zfill(3)</td><td class=x dir=ltr>&#x27;7&#x27; → &#x27;007&#x27;</td></tr></table></section><section class=c><h3>חיתוך (הסוף לא נכלל)</h3><pre>s = &#x27;python&#x27;
+s[0], s[-1]  <i># &#x27;p&#x27; &#x27;n&#x27;</i>
+s[1:4]  <i># &#x27;yth&#x27;</i>
+s[:2], s[2:]  <i># &#x27;py&#x27; &#x27;thon&#x27;</i>
+s[:-1], s[-3:]  <i># &#x27;pytho&#x27; &#x27;hon&#x27;</i>
+s[::-1]  <i># &#x27;nohtyp&#x27;   reverse</i>
+s[::2]  <i># &#x27;pto&#x27;      every 2nd</i></pre></section><section class=c><h3>מה שאחרי x (x בכל אורך)</h3><pre><b>def after</b>(s, x):
+    if x not in s:
+        return &#x27;&#x27;
+    pos = s.find(x)  <i># where x STARTS</i>
+    <i># skip all of x</i>
+    return s[pos + len(x):]
+<i># before x: s[:pos]     last x: s.rfind(x)</i>
+<i># between a and b:</i>
+<i>#   p = s.find(a);  i = p + len(a)</i>
+<i>#   j = s.find(b, i)</i>
+<i>#   p or j is -1: &#x27;&#x27;   else: s[i:j]</i></pre></section><section class=c><h3>מילה-מילה, ומחזירים משפט</h3><pre><b>def fix_words</b>(text):
+    res = []
+    for w in text.split():
+        if w.endswith(&#x27;er&#x27;):  <i># condition</i>
+            w = w[:-2]  <i># cut 2 chars</i>
+        res.append(w.lower())
+    return &#x27; &#x27;.join(res)  <i># or: return res</i>
+<i># &#x27; &#x27;.join(text.split())  -&gt; single spaces</i></pre></section><section class=c><h3>פירוק פורמט, למשל &quot;tea:12;milk:x;egg:3&quot;</h3><pre><b>def sum_nums</b>(text):
+    total = 0
+    for part in text.split(&#x27;;&#x27;):
+        name, value = part.split(&#x27;:&#x27;)
+        value = value.strip()
+        <i># check before int!</i>
+        if value.isdigit():
+            total += int(value)
+    return total
+<i># &#x27;-5&#x27; / &#x27;2.5&#x27; / &#x27;&#x27; .isdigit() -&gt; False</i></pre></section><section class=c><h3>שעות ודקות</h3><pre><b>def to_min</b>(t):  <i># &#x27;09:30&#x27; -&gt; 570</i>
+    h, m = t.split(&#x27;:&#x27;)
+    return int(h) * 60 + int(m)
+
+<b>def to_str</b>(x):  <i># 570 -&gt; &#x27;09:30&#x27;</i>
+    h = str(x // 60 % 24).zfill(2)
+    return h + &#x27;:&#x27; + str(x % 60).zfill(2)
+<i># gap over midnight: (end - start) % 1440</i>
+<i># 12-hour clock: h % 12, and +12 if &#x27;pm&#x27;</i></pre></section><section class=c><h3>כל המופעים, כולל חופפים</h3><pre><b>def count_over</b>(s, sub):  <i># &#x27;aaa&#x27;,&#x27;aa&#x27; -&gt; 2</i>
+    count = 0
+    pos = s.find(sub)
+    while pos != -1:
+        count += 1
+        pos = s.find(sub, pos + 1)
+    return count</pre></section><section class=c><h3>שורה-שורה / בין סימנים</h3><pre><b>def clean</b>(text):
+    res = []
+    for line in text.split(&#x27;\n&#x27;):
+        <i># cut from here</i>
+        pos = line.find(&#x27;//&#x27;)
+        if pos != -1:
+            line = line[:pos]
+        res.append(line.rstrip())
+    return &#x27;\n&#x27;.join(res)
+
+<b>def shout</b>(s):  <i># upper inside *...*</i>
+    res = &#x27;&#x27;
+    inside = False
+    for c in s:
+        if c == &#x27;*&#x27;:
+            <i># flip flag</i>
+            inside = not inside
+        res += c.upper() if inside else c
+    return res
+<i># indent size: len(x) - len(x.lstrip())</i></pre></section><section class=c><h3>תווים</h3><pre><b>def shift</b>(s, k):  <i># &#x27;xyz&#x27;, 1 -&gt; &#x27;yza&#x27;</i>
+    res = &#x27;&#x27;
+    for c in s:  <i># small letters</i>
+        num = ord(c) - ord(&#x27;a&#x27;)
+        num = (num + k) % 26
+        res += chr(num + ord(&#x27;a&#x27;))
+    return res
+<i># digit char -&gt; int(c)      &#x27;a&#x27; &lt;= c &lt;= &#x27;z&#x27;</i>
+<i># vowel: c.lower() in &#x27;aeiou&#x27;</i></pre></section><section class=c><h3>מפריד בלי שארית בסוף</h3><pre><b>def join_nums</b>(lst):  <i># [1,2] -&gt; &#x27;1, 2&#x27;</i>
+    res = &#x27;&#x27;
+    for x in lst:
+        if res != &#x27;&#x27;:
+            <i># before, not after</i>
+            res += &#x27;, &#x27;
+        res += str(x)  <i># str + int crashes</i>
+    return res</pre></section><section class=c><h3>הדפסה</h3><pre>x = 3.14159
+f&#x27;{x:.2f}&#x27;  <i># &#x27;3.14&#x27;</i>
+f&#x27;{7:03d}&#x27;  <i># &#x27;007&#x27;</i>
+print(&#x27;a&#x27;, &#x27;b&#x27;, sep=&#x27;-&#x27;, end=&#x27;!&#x27;)  <i># a-b!</i></pre></section><section class=c><h3>ספרות בלולאה</h3><pre><b>def build</b>(n):  <i># keep even digits</i>
+    res = 0
+    place = 1
+    while n &gt; 0:
+        d = n % 10
+        if d % 2 == 0:
+            res += d * place  <i># same order</i>
+            place *= 10  <i># only if added</i>
+        n //= 10  <i># always</i>
+    return res
+<i># reversed order: rev = rev * 10 + d</i>
+<i># first digit:    while n &gt; 9: n //= 10</i></pre></section><section class=c><h3>נוסחאות ספרות</h3><pre>n = 5283
+n % 10  <i># 3, last digit</i>
+n // 10  <i># 528, without it</i>
+n // 10 ** 2 % 10  <i># 2, digit k=2</i>
+n % 100  <i># 83, last two</i>
+83 * 10 + 4  <i># 834, add on right</i>
+len(str(n))  <i># 4, if str is allowed</i></pre></section><section class=c><h3>מחלקים וראשוני</h3><pre><b>def is_prime</b>(n):
+    if n &lt; 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+<b>def div_sum</b>(n):  <i># without n itself</i>
+    total = 0
+    for d in range(1, n // 2 + 1):
+        if n % d == 0:
+            total += d
+    return total</pre></section><section class=c><h3>בסיסים</h3><pre><b>def to_base</b>(n, b):  <i># 5, 2 -&gt; &#x27;101&#x27;</i>
+    res = &#x27;&#x27;
+    while n &gt; 0:
+        <i># add on left</i>
+        res = str(n % b) + res
+        n //= b
+    return res if res != &#x27;&#x27; else &#x27;0&#x27;
+<i># back: res = res * b + digit, from left</i></pre></section><section class=c><h3>ציור: מחרוזת אחת, הדפסה אחת בסוף</h3><pre><b>def triangle</b>(n):
+    res = &#x27;&#x27;
+    for i in range(1, n + 1):  <i># row i</i>
+        res += &#x27; &#x27; * (n - i) + &#x27;*&#x27; * i
+        res += &#x27;\n&#x27;  <i># end of row</i>
+    return res</pre></section><section class="k"><h3>חשבון ו-range</h3><table dir=ltr><tr><td class=x dir=ltr>7/2 ; 7//2 ; 7%2</td><td class=x dir=ltr>3.5 ; 3 ; 1</td></tr><tr><td class=x dir=ltr>-7 // 2 ; -7 % 2</td><td class=x dir=ltr>-4 ; 1</td></tr><tr><td class=x dir=ltr>3 % 10</td><td class=x dir=ltr>3, small % big</td></tr><tr><td class=x dir=ltr>** , * / // % , + -</td><td class=x dir=ltr>math order</td></tr><tr><td class=x dir=ltr>== , not , and , or</td><td class=x dir=ltr>logic order</td></tr><tr><td class=x dir=ltr>range(n)</td><td class=x dir=ltr>0 .. n-1</td></tr><tr><td class=x dir=ltr>range(a, b)</td><td class=x dir=ltr>a .. b-1</td></tr><tr><td class=x dir=ltr>range(n-1, -1, -1)</td><td class=x dir=ltr>n-1 .. 0</td></tr><tr><td class=x dir=ltr>range(n, 0, -1)</td><td class=x dir=ltr>n .. 1</td></tr></table></section><section class=n><h3>היה חסר לי: להוסיף בגרסה הבאה</h3></section></div></article><article class=pg id=p3><header><b>שאלה 3: רשימות ומטריצות</b><em>35 נק'</em><span>סעיף ב&#x27; תמיד קורא לסעיף א&#x27;</span></header><div class=cols><section class="k"><h3>איזו לולאה</h3><table dir=ltr><tr><td class=x dir=ltr>for x in lst</td><td class=x dir=ltr>only values</td></tr><tr><td class=x dir=ltr>for i in range(len(lst))</td><td class=x dir=ltr>position</td></tr><tr><td class=x dir=ltr>for i, x in enumerate(lst)</td><td class=x dir=ltr>both</td></tr><tr><td class=x dir=ltr>range(len(lst) - 1)</td><td class=x dir=ltr>pair i, i+1</td></tr><tr><td class=x dir=ltr>range(1, len(lst))</td><td class=x dir=ltr>pair i-1, i</td></tr><tr><td class=x dir=ltr>range(1, len(lst) - 1)</td><td class=x dir=ltr>i-1, i, i+1</td></tr><tr><td class=x dir=ltr>range(len(lst) // 2)</td><td class=x dir=ltr>i, len-1-i</td></tr><tr><td class=x dir=ltr>while i &lt; len(lst)</td><td class=x dir=ltr>i jumps</td></tr></table></section><section class="k"><h3>פעולות על רשימה</h3><table dir=ltr><tr><td class=x dir=ltr>lst.append(x)</td><td class=x dir=ltr>at end → None</td></tr><tr><td class=x dir=ltr>lst.insert(i, x)</td><td class=x dir=ltr>at i → None</td></tr><tr><td class=x dir=ltr>lst.remove(x)</td><td class=x dir=ltr>first x → None</td></tr><tr><td class=x dir=ltr>lst.sort()</td><td class=x dir=ltr>in place → None</td></tr><tr><td class=x dir=ltr>lst.reverse()</td><td class=x dir=ltr>in place → None</td></tr><tr><td class=x dir=ltr>lst.pop()  lst.pop(i)</td><td class=x dir=ltr>removes and returns it</td></tr><tr><td class=x dir=ltr>lst.index(x)</td><td class=x dir=ltr>crash if missing</td></tr><tr><td class=x dir=ltr>lst.count(x)</td><td class=x dir=ltr>how many</td></tr><tr><td class=x dir=ltr>sorted(lst)</td><td class=x dir=ltr>new list</td></tr><tr><td class=x dir=ltr>sorted(lst, reverse=True)</td><td class=x dir=ltr>big first</td></tr><tr><td class=x dir=ltr>lst[a:b]  lst[:]</td><td class=x dir=ltr>new list</td></tr><tr><td class=x dir=ltr>a + b</td><td class=x dir=ltr>new list</td></tr><tr><td class=x dir=ltr>b = a</td><td class=x dir=ltr>SAME list!</td></tr></table></section><section class=c><h3>בשורה אחת (כל איבר לבד)</h3><pre>lst = [4, -1, 6]
+[x * 2 for x in lst]  <i># change all</i>
+[x for x in lst if x &gt; 0]  <i># filter</i>
+[i for i in range(len(lst))
+   if lst[i] &gt; 0]  <i># positions</i>
+<i># must remember (run, max)? normal loop</i></pre></section><section class=c><h3>שיא ומיקום, לפי מדד כלשהו</h3><pre><b>def best_value</b>(lst):  <i># part b calls part a</i>
+    if len(lst) == 0:
+        return -1
+    best_val = lst[0]
+    best = measure(lst, lst[0])
+    for x in lst:
+        cur = measure(lst, x)  <i># call once</i>
+        if cur &gt; best:  <i># &gt; first, &gt;= last</i>
+            best = cur
+            best_val = x  <i># update BOTH</i>
+    return best_val
+
+<b>def measure</b>(lst, x):  <i># part a, for example</i>
+    return lst.count(x)</pre></section><section class=c><h3>כל מי שבשיא / השני בגודלו</h3><pre><b>def all_max</b>(lst):
+    if len(lst) == 0:
+        return []
+    top = max(lst)  <i># once, before loop</i>
+    return [i for i in range(len(lst))
+            if lst[i] == top]
+
+<b>def second</b>(lst):  <i># -1 if none</i>
+    top = max(lst)
+    rest = [x for x in lst if x &lt; top]
+    if len(rest) == 0:
+        return -1
+    return max(rest)</pre></section><section class=c><h3>רצפים: התחלה וסוף</h3><pre><b>def runs</b>(lst):  <i># equal neighbors</i>
+    res = []
+    start = 0
+    for i in range(1, len(lst) + 1):
+        if i == len(lst) or \
+                lst[i] != lst[i - 1]:
+            res.append([start, i - 1])
+            start = i
+    return res
+<i># [5,5,2] -&gt; [[0, 1], [2, 2]]</i>
+<i># consecutive: lst[i] != lst[i - 1] + 1</i>
+<i># length = end - start + 1</i></pre></section><section class=c><h3>חלון סביב i</h3><pre><i># clipped at the edges</i>
+<b>def window</b>(lst, i, k):
+    start = max(0, i - k)
+    end = min(len(lst), i + k + 1)
+    return sum(lst[start:end])
+<i># not a full window when:</i>
+<i># i - k &lt; 0 or i + k &gt;= len(lst)</i></pre></section><section class=c><h3>שינוי במקום</h3><pre><b>def rotate_right</b>(lst):
+    if len(lst) == 0:
+        return
+    temp = lst[-1]  <i># save first!</i>
+    for i in range(len(lst) - 1, 0, -1):
+        lst[i] = lst[i - 1]
+    lst[0] = temp  <i># after loop</i>
+<i># swap: a[i], a[j] = a[j], a[i]</i>
+<i># reverse: swap i, len-1-i. half the list</i>
+<i># never remove inside for: build a new list</i></pre></section><section class=c><h3>שני אינדקסים על רשימות ממוינות</h3><pre><b>def merge</b>(a, b):
+    res = []
+    i = j = 0
+    while i &lt; len(a) and j &lt; len(b):
+        if a[i] &lt;= b[j]:
+            res.append(a[i])
+            i += 1
+        else:
+            res.append(b[j])
+            j += 1
+    return res + a[i:] + b[j:]  <i># leftovers</i></pre></section><section class=c><h3>תחומים [start, end]</h3><pre><b>def overlap</b>(a, b):
+    return a[0] &lt;= b[1] and b[0] &lt;= a[1]
+
+<b>def unite</b>(a, b):
+    return [min(a[0], b[0]),
+            max(a[1], b[1])]</pre></section><section class=c><h3>מונים / ביקור חוזר</h3><pre><b>def digit_hist</b>(lst):  <i># values 0..9</i>
+    counts = [0] * 10
+    for x in lst:
+        counts[x] += 1
+    return counts
+<i># jumps: seen = [], stop if pos in seen</i></pre></section><section class="k"><h3>מטריצה: בסיס</h3><table dir=ltr><tr><td class=x dir=ltr>m[r][c]</td><td class=x dir=ltr>row, column</td></tr><tr><td class=x dir=ltr>len(m)</td><td class=x dir=ltr>number of rows</td></tr><tr><td class=x dir=ltr>len(m[0])</td><td class=x dir=ltr>number of columns</td></tr><tr><td class=x dir=ltr>len(m[r])</td><td class=x dir=ltr>if lengths differ</td></tr><tr><td class=x dir=ltr>m[r]</td><td class=x dir=ltr>whole row</td></tr><tr><td class=x dir=ltr>[row[c] for row in m]</td><td class=x dir=ltr>whole column c</td></tr><tr><td class=x dir=ltr>r == c</td><td class=x dir=ltr>main diagonal</td></tr><tr><td class=x dir=ltr>r + c == n - 1</td><td class=x dir=ltr>second diagonal</td></tr><tr><td class=x dir=ltr>c &gt; r  /  c &lt; r</td><td class=x dir=ltr>above / below main</td></tr><tr><td class=x dir=ltr>range(r + 1, n)</td><td class=x dir=ltr>cols above, no if</td></tr><tr><td class=x dir=ltr>min(r, c) + 1</td><td class=x dir=ltr>corner layer</td></tr><tr><td class=x dir=ltr>min(r, c, R-1-r, C-1-c) + 1</td><td class=x dir=ltr>frame depth</td></tr><tr><td class=x dir=ltr>r == 0 or r == R - 1</td><td class=x dir=ltr>border, same for c</td></tr><tr><td class=x dir=ltr>[row[:] for row in m]</td><td class=x dir=ltr>real copy</td></tr></table></section><section class=c><h3>יצירה ומעבר</h3><pre><b>def make</b>(rows, cols):
+    return [[0] * cols
+            for r in range(rows)]
+<i># [[0] * cols] * rows = same row! wrong</i>
+
+<b>def mat_sum</b>(m):  <i># any row length</i>
+    total = 0
+    for r in range(len(m)):
+        for c in range(len(m[r])):
+            total += m[r][c]
+    return total</pre></section><section class=c><h3>העמודה עם הסכום הגדול</h3><pre><b>def best_col</b>(m):
+    best_c = 0
+    best = None
+    <i># column outside</i>
+    for c in range(len(m[0])):
+        total = 0  <i># reset per column</i>
+        for r in range(len(m)):
+            total += m[r][c]
+        if best is None or total &gt; best:
+            best = total
+            best_c = c
+    return best_c</pre></section><section class=c><h3>עמודה כשהשורות באורך שונה</h3><pre><b>def col_count</b>(m, c, x):  <i># jagged rows</i>
+    cnt = 0
+    for r in range(len(m)):
+        if c &lt; len(m[r]) and m[r][c] == x:
+            cnt += 1
+    return cnt
+<i># columns: max([len(r) for r in m])</i></pre></section><section class=c><h3>8 שכנים עם בדיקת גבולות</h3><pre><b>def inside</b>(m, r, c):
+    return 0 &lt;= r &lt; len(m) and \
+           0 &lt;= c &lt; len(m[r])
+
+<b>def neighbors</b>(m, r, c):
+    res = []
+    for dr in [-1, 0, 1]:
+        for dc in [-1, 0, 1]:
+            if dr == 0 and dc == 0:
+                continue  <i># me</i>
+            r2 = r + dr
+            c2 = c + dc
+            if inside(m, r2, c2):
+                res.append(m[r2][c2])
+    return res
+<i># only 4 sides: abs(dr) + abs(dc) == 1</i>
+<i># m[-1] does not crash! always check 0 &lt;= r</i></pre></section><section class=c><h3>סריקה רציפה: אינדקס שטוח</h3><pre><b>def to_rc</b>(m, k):  <i># k -&gt; (row, col)</i>
+    for r in range(len(m)):
+        if k &lt; len(m[r]):
+            return r, k
+        k -= len(m[r])
+    return -1, -1  <i># out of range</i>
+
+<b>def flatten</b>(m):  <i># then use list tools</i>
+    return [x for row in m for x in row]
+<i># equal rows: r = k // cols, c = k % cols</i>
+<i>#             k = r * cols + c</i>
+<i># 3D: cube[k][r][c]  matrix, row, column</i>
+<i># 3D flat: [x for m in cube</i>
+<i>#            for r in m for x in r]</i></pre></section><section class=c><h3>שחלוף וסיבוב (ריבועית, במקום)</h3><pre><b>def transpose</b>(m):
+    for r in range(len(m)):
+        <i># below diagonal</i>
+        for c in range(r):
+            temp = m[r][c]
+            m[r][c] = m[c][r]
+            m[c][r] = temp
+<i># 90 right: transpose, reverse each row</i>
+<i># 90 left: reverse each row, transpose</i></pre></section><section class=c><h3>מסגרת ושכבות: מעבר סביב שכבה k</h3><pre><b>def frame</b>(m, k):  <i># clockwise</i>
+    r1 = c1 = k  <i># top, left</i>
+    r2 = len(m) - 1 - k  <i># bottom</i>
+    c2 = len(m[0]) - 1 - k  <i># right</i>
+    res = []
+    for c in range(c1, c2 + 1):  <i># top row</i>
+        res.append(m[r1][c])
+    <i># right col</i>
+    for r in range(r1 + 1, r2 + 1):
+        res.append(m[r][c2])
+    if r1 &lt; r2:  <i># not 1 row</i>
+        for c in range(c2 - 1, c1 - 1, -1):
+            <i># bottom row</i>
+            res.append(m[r2][c])
+    if c1 &lt; c2:  <i># not 1 col</i>
+        for r in range(r2 - 1, r1, -1):
+            <i># left col up</i>
+            res.append(m[r][c1])
+    return res
+<i># layers: k in range((min(R, C) + 1) // 2)</i>
+<i># spiral: res += frame(m, k) for every k</i>
+<i># k of cell: min(r, c, R-1-r, C-1-c)</i></pre></section><section class=c><h3>נחש</h3><pre><b>def snake</b>(m):
+    res = []
+    for r in range(len(m)):
+        if r % 2 == 0:
+            res += m[r]  <i># left to right</i>
+        else:
+            <i># right to left</i>
+            res += m[r][::-1]
+    return res</pre></section><section class=n><h3>היה חסר לי: להוסיף בגרסה הבאה</h3></section></div></article><article class=pg id=p4><header><b>שאלה 4: מילונים ומבני נתונים</b><em>30 נק'</em><span>וגם: שגיאות, זמן ריצה ובדיקה אחרונה</span></header><div class=cols><section class="k"><h3>מילון: בסיס</h3><table dir=ltr><tr><td class=x dir=ltr>d = {&#x27;a&#x27;: 1}</td><td class=x dir=ltr>key → value</td></tr><tr><td class=x dir=ltr>d[&#x27;a&#x27;]</td><td class=x dir=ltr>KeyError if missing</td></tr><tr><td class=x dir=ltr>d.get(&#x27;x&#x27;, 0)</td><td class=x dir=ltr>0 if missing</td></tr><tr><td class=x dir=ltr>d[&#x27;c&#x27;] = 5</td><td class=x dir=ltr>add, or overwrite</td></tr><tr><td class=x dir=ltr>&#x27;a&#x27; in d</td><td class=x dir=ltr>is it a KEY?</td></tr><tr><td class=x dir=ltr>del d[&#x27;a&#x27;]</td><td class=x dir=ltr>remove</td></tr><tr><td class=x dir=ltr>d.pop(&#x27;a&#x27;)</td><td class=x dir=ltr>remove + return</td></tr><tr><td class=x dir=ltr>for k in d</td><td class=x dir=ltr>keys</td></tr><tr><td class=x dir=ltr>for v in d.values()</td><td class=x dir=ltr>values</td></tr><tr><td class=x dir=ltr>for k, v in d.items()</td><td class=x dir=ltr>both</td></tr><tr><td class=x dir=ltr>len(d)</td><td class=x dir=ltr>how many pairs</td></tr><tr><td class=x dir=ltr>max(d.values())</td><td class=x dir=ltr>highest value</td></tr></table></section><section class=c><h3>ספירה וקיבוץ</h3><pre><i># [&#x27;a&#x27;,&#x27;a&#x27;] -&gt; {&#x27;a&#x27;: 2}</i>
+<b>def count_items</b>(lst):
+    res = {}
+    for x in lst:
+        res[x] = res.get(x, 0) + 1
+    return res
+
+<b>def group_by_len</b>(words):  <i># key -&gt; list</i>
+    res = {}
+    for w in words:
+        key = len(w)
+        if key not in res:
+            res[key] = []  <i># open it first</i>
+        res[key].append(w)
+    return res</pre></section><section class=c><h3>המפתח עם הערך הגבוה</h3><pre><b>def top_key</b>(d):  <i># first one wins</i>
+    best_k = None
+    for k in d:
+        if best_k is None or \
+                d[k] &gt; d[best_k]:
+            best_k = k
+    return best_k
+
+<b>def top_keys</b>(d):  <i># tie: all of them</i>
+    if len(d) == 0:
+        return []
+    top = max(d.values())
+    return [k for k in d if d[k] == top]</pre></section><section class="k"><h3>קבוצה: בלי כפילויות, בלי סדר</h3><table dir=ltr><tr><td class=x dir=ltr>set()  (not {})</td><td class=x dir=ltr>empty set</td></tr><tr><td class=x dir=ltr>set(lst)</td><td class=x dir=ltr>remove duplicates</td></tr><tr><td class=x dir=ltr>s.add(x)</td><td class=x dir=ltr>add one</td></tr><tr><td class=x dir=ltr>s.discard(x)</td><td class=x dir=ltr>remove, no crash</td></tr><tr><td class=x dir=ltr>x in s</td><td class=x dir=ltr>fast check, O(1)</td></tr><tr><td class=x dir=ltr>a &amp; b</td><td class=x dir=ltr>in both</td></tr><tr><td class=x dir=ltr>a | b</td><td class=x dir=ltr>in at least one</td></tr><tr><td class=x dir=ltr>a - b</td><td class=x dir=ltr>in a but not in b</td></tr><tr><td class=x dir=ltr>a ^ b</td><td class=x dir=ltr>in exactly one</td></tr></table></section><section class=t><h3>המבנה שחוזר מ-2025</h3><ul><li><span class=h>שני מאגרים, כל אחד הוא רשימה של מילונים, והם מקושרים במזהה.</span></li><li><span class=h>כותבים פונקציית חיפוש אחת קטנה, וקוראים לה מכל סעיף.</span></li></ul></section><section class=c><h3>דוגמת הנתונים לתבניות שכאן</h3><pre>courses = [
+  {&#x27;id&#x27;: 1, &#x27;name&#x27;: &#x27;Calc&#x27;, &#x27;points&#x27;: 5},
+  {&#x27;id&#x27;: 2, &#x27;name&#x27;: &#x27;Chem&#x27;, &#x27;points&#x27;: 3}]
+students = [
+  {&#x27;id&#x27;: 10, &#x27;name&#x27;: &#x27;Dana&#x27;,
+   &#x27;courses&#x27;: [1, 2]},
+  {&#x27;id&#x27;: 11, &#x27;name&#x27;: &#x27;Avi&#x27;, &#x27;courses&#x27;: []}]
+students[0][&#x27;courses&#x27;][1]  <i># 2</i>
+<i># changes data!</i>
+students[0][&#x27;courses&#x27;].append(3)</pre></section><section class=c><h3>חיפוש: הפונקציה הכי שימושית</h3><pre><b>def find</b>(items, key, value):
+    for item in items:
+        if item[key] == value:
+            return item  <i># the dict itself</i>
+    return None  <i># after the loop</i>
+<i># find(students, &#x27;name&#x27;, &#x27;Dana&#x27;)</i>
+<i># find(courses, &#x27;id&#x27;, 2)</i></pre></section><section class=c><h3>מזהים → שמות, לפי הסדר</h3><pre><b>def course_names</b>(students, courses, name):
+    s = find(students, &#x27;name&#x27;, name)
+    if s is None:  <i># check first!</i>
+        return []
+    res = []
+    for cid in s[&#x27;courses&#x27;]:
+        course = find(courses, &#x27;id&#x27;, cid)
+        if course is not None:
+            res.append(course[&#x27;name&#x27;])
+    return res</pre></section><section class=c><h3>הכיוון ההפוך: מי מחזיק במזהה</h3><pre><b>def who_takes</b>(students, cid):
+    return [s[&#x27;name&#x27;] for s in students
+            if cid in s[&#x27;courses&#x27;]]</pre></section><section class=c><h3>סכום, ממוצע וריק</h3><pre><b>def avg_points</b>(student, courses):
+    ids = student[&#x27;courses&#x27;]
+    if len(ids) == 0:
+        return 0  <i># no division by 0</i>
+    total = 0
+    for cid in ids:
+        course = find(courses, &#x27;id&#x27;, cid)
+        total += course[&#x27;points&#x27;]
+    return total / len(ids)
+<i># two answers: return names, total</i></pre></section><section class=c><h3>הוספה / העברה עם True-False</h3><pre><b>def add_course</b>(students, courses,
+               name, cid):
+    s = find(students, &#x27;name&#x27;, name)
+    c = find(courses, &#x27;id&#x27;, cid)
+    if s is None or c is None:
+        return False  <i># does not exist</i>
+    if cid in s[&#x27;courses&#x27;]:
+        return False  <i># already there</i>
+    s[&#x27;courses&#x27;].append(cid)
+    return True
+
+<b>def move</b>(src, dst, x):  <i># two lists of ids</i>
+    if x not in src or x in dst:
+        return False
+    src.remove(x)
+    dst.append(x)
+    return True
+<i># all checks first, change data at the end</i></pre></section><section class=c><h3>הכי פופולרי, בשוויון כולם</h3><pre><b>def popular</b>(students, courses):
+    count = {}
+    for s in students:
+        for cid in s[&#x27;courses&#x27;]:
+            old = count.get(cid, 0)
+            count[cid] = old + 1
+    if len(count) == 0:
+        return []
+    top = max(count.values())
+    return [c[&#x27;name&#x27;] for c in courses
+            if count.get(c[&#x27;id&#x27;]) == top]
+<i># loop on courses = original order</i></pre></section><section class=c><h3>פריט חדש עם מזהה / מחיקה</h3><pre><b>def add_student</b>(students, name):
+    new_id = 1
+    for s in students:
+        if s[&#x27;id&#x27;] &gt;= new_id:
+            new_id = s[&#x27;id&#x27;] + 1
+    s = {&#x27;id&#x27;: new_id, &#x27;name&#x27;: name,
+         &#x27;courses&#x27;: []}
+    students.append(s)
+    return new_id
+
+<i># new list, safe</i>
+<b>def without</b>(items, value):
+    return [x for x in items
+            if x[&#x27;id&#x27;] != value]</pre></section><section class="w"><h3>הודעת שגיאה → מה לבדוק</h3><table dir=rtl><tr><td class=x dir=ltr>IndexError</td><td class=h>אינדקס אחד יותר מדי, או רשימה ריקה</td></tr><tr><td class=x dir=ltr>KeyError</td><td class=h>המפתח לא קיים. לבדוק <bdi>in</bdi> לפני</td></tr><tr><td class=x dir=ltr>&#x27;NoneType&#x27; object...</td><td class=h>פונקציה בלי <bdi>return</bdi>, או <bdi>find</bdi> שלא מצא</td></tr><tr><td class=x dir=ltr>&#x27;int&#x27; not subscriptable</td><td class=h>אינדקס על מספר. צריך <bdi>str(n)</bdi></td></tr><tr><td class=x dir=ltr>&#x27;int&#x27; not iterable</td><td class=h><bdi>+=</bdi> על מספר במקום <bdi>append</bdi></td></tr><tr><td class=x dir=ltr>&#x27;int&#x27; not callable</td><td class=h>דרסת שם כמו <bdi>max</bdi> או <bdi>sum</bdi></td></tr><tr><td class=x dir=ltr>can only concatenate str</td><td class=h>חסר <bdi>str(x)</bdi> בחיבור</td></tr><tr><td class=x dir=ltr>invalid literal for int()</td><td class=h><bdi>int</bdi> על טקסט. <bdi>isdigit</bdi> לפני</td></tr><tr><td class=x dir=ltr>referenced before assignment</td><td class=h>המשתנה נוצר רק בתוך <bdi>if</bdi></td></tr><tr><td class=x dir=ltr>IndentationError</td><td class=h>הזחה. בודקים את השורה שמעל</td></tr><tr><td class=x dir=ltr>ValueError: max() / index</td><td class=h>רשימה ריקה, או ערך שלא קיים</td></tr><tr><td class=x dir=ltr>ZeroDivisionError</td><td class=h>ממוצע של ריק</td></tr><tr><td class=h>לא נעצר</td><td class=h>המונה לא מתקדם בכל סיבוב</td></tr></table></section><section class="k"><h3>זמן ריצה: מה זה עולה</h3><table dir=ltr><tr><td class=x dir=ltr>one loop</td><td class=x dir=ltr>O(n)</td></tr><tr><td class=x dir=ltr>loop in loop</td><td class=x dir=ltr>O(n²)</td></tr><tr><td class=x dir=ltr>loop after loop</td><td class=x dir=ltr>O(n + m)</td></tr><tr><td class=x dir=ltr>n //= 10 ;  i *= 2</td><td class=x dir=ltr>O(log n)</td></tr><tr><td class=x dir=ltr>x in lst, max, sum</td><td class=x dir=ltr>O(n) each call!</td></tr><tr><td class=x dir=ltr>x in set ; x in dict</td><td class=x dir=ltr>O(1)</td></tr><tr><td class=x dir=ltr>sorted</td><td class=x dir=ltr>O(n log n)</td></tr></table></section><section class="m"><h3>איטי → מהיר (הרגל שלי)</h3><table dir=rtl><tr><td class=h><bdi>max(lst)</bdi> בתוך הלולאה</td><td class=x dir=ltr>top = max(lst) before it</td></tr><tr><td class=h>אותה פונקציה פעמיים באותו <bdi>if</bdi></td><td class=x dir=ltr>cur = f(x), then use cur</td></tr></table></section><section class=t><h3>לפני ההרצה האחרונה</h3><ul><li><span class=h>הרצתי על ריק, איבר אחד, שוויון ו"לא נמצא"?</span></li><li><span class=h>הפונקציה מחזירה ולא מדפיסה?</span></li><li><span class=h>סעיף ב' באמת קורא לסעיף א'?</span></li><li><span class=h>לא שיניתי רשימה שאסור לשנות?</span></li><li><span class=h>אין קוד או הדפסות מחוץ ל-<bdi>main</bdi>?</span></li><li><span class=h>שמרתי והרצתי שוב? נבדקת ההרצה האחרונה.</span></li></ul></section><section class=n><h3>היה חסר לי: להוסיף בגרסה הבאה</h3></section></div></article>
+<h2 id=plan>התוכנית: פותרים מבחנים רק עם הדף</h2>
+<table class=plan><thead><tr><th>שלב</th><th>מה פותרים</th><th>למה עכשיו</th></tr></thead><tbody>
+<tr><td>1. מעכשיו</td><td>מחרוזות: 2024 שאלון X שאלה 4, 2024 Y שאלה 4, 2025 X שאלה 2, 2025 Y שאלה 2.<br>רשימות: 2024 X שאלה 3, 2024 Y שאלה 3.</td><td>6 שאלות על חומר שכבר למדת.</td></tr>
+<tr><td>2. כשלומדים מטריצות</td><td>2024 X שאלה 2, 2024 Y שאלה 2, 2025 X שאלה 3, 2025 Y שאלה 3.</td><td>השאלה ששווה הכי הרבה, 30 עד 35 נקודות.</td></tr>
+<tr><td>3. כשלומדים מילונים</td><td>2025 X שאלה 4, 2025 Y שאלה 4.</td><td>אותו מבנה חוזר בכל מבחן מ-2025.</td></tr>
+<tr><td>4. כשלומדים רקורסיה</td><td>שאלה 1 בארבעת השאלונים של 2024 ו-2025.</td><td>מופיעה בכל מבחן, 20 נקודות.</td></tr>
+<tr><td>5. שבועיים לפני המבחן</td><td>2026 X ואחריו 2026 Y, מבחן מלא על שעון.</td><td>שומרים אותם נקיים עד אז. אחרי השני הדף ננעל.</td></tr></tbody></table>
+<h2>איך הדף משתפר מכל שאלה</h2><ol>
+<li>פותרים עם הדף בלבד. בלי הסיכום, בלי חיפוש ובלי Claude.</li>
+<li>מסמנים ✓ ליד כל קטע שהשתמשת בו.</li>
+<li>נתקעת? מחפשים בדף עד 2 דקות. לא מצאת, כותבים במסגרת "היה חסר לי" מה חיפשת.</li>
+<li>אחרי הפתרון רושמים באג אחד שעלה לך הכי הרבה זמן.</li></ol>
+<h2>מה נכנס ומה יוצא</h2><ul class=r>
+<li>חסר בשתי שאלות שונות: נכנס לדף.</li><li>חסר פעם אחת: נשאר ברשימה ומחכה.</li><li>באג שחזר פעמיים: נכנס למסגרת האדומה.</li>
+<li>קטע בלי אף ✓ בסוף שלב 4: מתקצר או יוצא, ומפנה מקום.</li><li>פתרון מלא של שאלת מבחן לא נכנס. רק תבנית שמתאימה להרבה שאלות.</li></ul>
+</main></body></html>
