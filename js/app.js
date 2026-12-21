@@ -87,7 +87,7 @@ function refreshProgress(){
 }
 
 /* ---------------- tabs & routing ---------------- */
-const TABS = [['plan','תוכנית']].concat(DATA.plan.map(p => ['w' + p.k, p.n + ' ' + p.short])).concat([['cheat','דף עזר'],['analysis','ניתוח'],['basics','יסודות']]);
+const TABS = [['plan','תוכנית']].concat(DATA.plan.map(p => ['w' + p.k, p.n + ' ' + p.short])).concat([['sheet','דף נוסחאות'],['cheat','דף עזר'],['analysis','ניתוח'],['basics','יסודות']]);
 function renderTabs(cur){
   $('#tabs').innerHTML = TABS.map(([k, l]) => `<button class="tab" data-k="${k}" aria-current="${cur === k}">${l}</button>`).join('');
   const a = $('#tabs [aria-current=true]'); if (a) { const t = $('#tabs'), r = a.getBoundingClientRect(), q = t.getBoundingClientRect(); if (r.left < q.left || r.right > q.right) t.scrollLeft += r.left + r.width / 2 - q.left - q.width / 2; }
@@ -106,7 +106,7 @@ function route(){
   if (mb) { renderTabs('basics'); viewBasics('0.' + mb[1]); refreshProgress(); return; }
   if (tab[0] === 'w' && !secOf(tab.slice(1))) tab = 'plan';
   renderTabs(tab);
-  if (tab === 'basics') viewBasics(null); else if (tab === 'analysis') viewAnalysis(); else if (tab === 'cheat') viewCheat();
+  if (tab === 'basics') viewBasics(null); else if (tab === 'analysis') viewAnalysis(); else if (tab === 'cheat') viewCheat(); else if (tab === 'sheet') viewSheet();
   else if (tab === 'w7') viewMixed(ex); else if (tab === 'w8') viewMocks(unit);
   else if (tab[0] === 'w') viewWeek(tab.slice(1), unit, ex);
   else viewPlan();
@@ -688,12 +688,24 @@ function renderQuiz(u){
   };
 }
 
+/* ---------------- formula sheet ---------------- */
+function viewSheet(){
+  const names = ['1 רקורסיה', '2 מחרוזות', '3 רשימות ומטריצות', '4 מילונים'];
+  $('#view').innerHTML = `<h2 class="pg">דף נוסחאות למבחן</h2>
+  <p class="lead">צד לכל שאלה במבחן. ${DATA.sheet.version}. <a href="formula-sheet.html" target="_blank" rel="noopener">פתיחה בחלון נפרד</a></p>
+  <div class="btns" id="fsNav" style="margin-bottom:16px">${names.map((n, i) => `<button class="btn" data-p="p${i + 1}">${n}</button>`).join('')}</div>
+  <div id="fsHost"></div>`;
+  const root = $('#fsHost').attachShadow({mode: 'open'});   // own styles, so the sheet and the site don't mix
+  root.innerHTML = `<style>${DATA.sheet.css}.pg{scroll-margin-top:64px}</style>${DATA.sheet.html}`;
+  $('#fsNav').onclick = e => { const b = e.target.closest('[data-p]'); if (b) root.getElementById(b.dataset.p).scrollIntoView(); };
+}
+
 /* ---------------- cheat sheet ---------------- */
 function viewCheat(){
   const blk = cs => cs.map(c => `<div class="cs-wk"><h3>${c.title}</h3><div class="cs-grid">${c.html}</div></div>`).join('');
   const blocks = blk(DATA.cheat.filter(c => c.week < 3)), blocksB = blk(DATA.cheat.filter(c => c.week >= 3));
   $('#view').innerHTML = `<h2 class="pg">דף עזר</h2>
-  <p class="lead">תקציר של כל הפרקים, לחזרה מהירה. למבחן עצמו ולתרגול השתמש ב<a href="formula-sheet.html" target="_blank" rel="noopener">דף הנוסחאות למבחן</a>, שהוא מפורט יותר.</p>
+  <p class="lead">תקציר של כל הפרקים, לחזרה מהירה. למבחן עצמו ולתרגול השתמש ב<a href="#sheet">דף הנוסחאות למבחן</a>, שהוא מפורט יותר.</p>
   <div class="btns" style="margin-bottom:16px"><button class="btn" id="csCopy">העתק את הטקסט</button><span class="fill" id="csFill"></span></div>
   <div class="pages"><div class="sheet" id="sideA"><div class="sh"><span>חלק א'</span><span>מבוא למדמ"ח · פייתון</span></div>${blocks}</div>
   <div class="sheet" id="sideB"><div class="sh"><span>חלק ב'</span><span>מבוא למדמ"ח · פייתון</span></div>${blocksB}</div></div>`;
