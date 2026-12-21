@@ -794,30 +794,3 @@ DATA.glossary.push(
 [`מיזוג`, `merge two pointers`, `שתי רשימות ממוינות, שני אינדקסים: מוסיפים את הקטן ומקדמים רק אותו, ובסוף את הזנב.`, `3.4`],
 [`list comprehension`, `comprehension`, `<code>[x * 2 for x in lst if x &gt; 0]</code> בונה רשימה חדשה בשורה אחת.`, `3.4`]
 );
-DATA.cheat.push({week: 3, title: `פרק 3 · רשימות`, html: `
-<div class='cs-block'><h4>גישה ומעבר</h4>
-<pre>lst[0] lst[-1] len(lst)   last i = len-1
-for x in lst     values only
-for i in range(len(lst))  need position
-counts = [0]*10; counts[d] += 1
-new = []; new.append(x); return new</pre></div>
-<div class='cs-block'><h4>שכנים וחלון</h4>
-<pre>i, i+1    range(len(lst) - 1)
-i-1, i+1  range(1, len(lst) - 1)
-lst[i-1] at i=0 → lst[-1] silently!
-s = max(0, i-k); e = min(len-1, i+k)
-lst[a:b] = a..b-1, never IndexError</pre></div>
-<div class='cs-block'><h4>מקסימום ושוויון</h4>
-<pre>if empty: return -1;  best_i = 0
-for i in range(1, len): if m(i) &gt; best
-&gt; keeps first   &gt;= keeps last
-all: max first, then collect ==
-max([]) / lst.index(missing) → ValueError</pre></div>
-<div class='cs-block'><h4>חדש או במקום</h4>
-<pre>b = a  same list!   c = a[:] copy
-lst.sort() → None   sorted(lst) new
-f(lst): append/lst[i]= changes caller
-lst = lst + [x] → new, caller unchanged
-swap: a[i], a[j] = a[j], a[i]
-no remove inside for → build new list
-merge: while i&lt;len(a) and j&lt;len(b)</pre></div>`});

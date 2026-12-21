@@ -87,7 +87,7 @@ function refreshProgress(){
 }
 
 /* ---------------- tabs & routing ---------------- */
-const TABS = [['plan','תוכנית']].concat(DATA.plan.map(p => ['w' + p.k, p.n + ' ' + p.short])).concat([['sheet','דף נוסחאות'],['cheat','דף עזר'],['analysis','ניתוח'],['basics','יסודות']]);
+const TABS = [['plan','תוכנית']].concat(DATA.plan.map(p => ['w' + p.k, p.n + ' ' + p.short])).concat([['sheet','דף נוסחאות'],['analysis','ניתוח'],['basics','יסודות']]);
 function renderTabs(cur){
   $('#tabs').innerHTML = TABS.map(([k, l]) => `<button class="tab" data-k="${k}" aria-current="${cur === k}">${l}</button>`).join('');
   const a = $('#tabs [aria-current=true]'); if (a) { const t = $('#tabs'), r = a.getBoundingClientRect(), q = t.getBoundingClientRect(); if (r.left < q.left || r.right > q.right) t.scrollLeft += r.left + r.width / 2 - q.left - q.width / 2; }
@@ -95,7 +95,7 @@ function renderTabs(cur){
 function route(){
   clearInterval(ticker);
   const h = location.hash.slice(1) || 'plan';
-  let tab = h, unit = null, ex = null;
+  let tab = h === 'cheat' ? 'sheet' : h, unit = null, ex = null;   // old bookmarks
   let m = h.match(/^e(\d+)-(\d+)-(\d+)$/);
   if (m && exById[m.slice(1).join('.')]) { ex = exById[m.slice(1).join('.')]; unit = ex.unit; }
   m = h.match(/^u(\d+)-(\d+)$/);
@@ -106,7 +106,7 @@ function route(){
   if (mb) { renderTabs('basics'); viewBasics('0.' + mb[1]); refreshProgress(); return; }
   if (tab[0] === 'w' && !secOf(tab.slice(1))) tab = 'plan';
   renderTabs(tab);
-  if (tab === 'basics') viewBasics(null); else if (tab === 'analysis') viewAnalysis(); else if (tab === 'cheat') viewCheat(); else if (tab === 'sheet') viewSheet();
+  if (tab === 'basics') viewBasics(null); else if (tab === 'analysis') viewAnalysis(); else if (tab === 'sheet') viewSheet();
   else if (tab === 'w7') viewMixed(ex); else if (tab === 'w8') viewMocks(unit);
   else if (tab[0] === 'w') viewWeek(tab.slice(1), unit, ex);
   else viewPlan();
@@ -698,19 +698,6 @@ function viewSheet(){
   const root = $('#fsHost').attachShadow({mode: 'open'});   // own styles, so the sheet and the site don't mix
   root.innerHTML = `<style>${DATA.sheet.css}.pg{scroll-margin-top:64px}</style>${DATA.sheet.html}`;
   $('#fsNav').onclick = e => { const b = e.target.closest('[data-p]'); if (b) root.getElementById(b.dataset.p).scrollIntoView(); };
-}
-
-/* ---------------- cheat sheet ---------------- */
-function viewCheat(){
-  const blk = cs => cs.map(c => `<div class="cs-wk"><h3>${c.title}</h3><div class="cs-grid">${c.html}</div></div>`).join('');
-  const blocks = blk(DATA.cheat.filter(c => c.week < 3)), blocksB = blk(DATA.cheat.filter(c => c.week >= 3));
-  $('#view').innerHTML = `<h2 class="pg">דף עזר</h2>
-  <p class="lead">תקציר של כל הפרקים, לחזרה מהירה. למבחן עצמו ולתרגול השתמש ב<a href="#sheet">דף הנוסחאות למבחן</a>, שהוא מפורט יותר.</p>
-  <div class="btns" style="margin-bottom:16px"><button class="btn" id="csCopy">העתק את הטקסט</button><span class="fill" id="csFill"></span></div>
-  <div class="pages"><div class="sheet" id="sideA"><div class="sh"><span>חלק א'</span><span>מבוא למדמ"ח · פייתון</span></div>${blocks}</div>
-  <div class="sheet" id="sideB"><div class="sh"><span>חלק ב'</span><span>מבוא למדמ"ח · פייתון</span></div>${blocksB}</div></div>`;
-  const A = $('#sideA'), B = $('#sideB'); const used = el => Math.min(100, Math.round(Array.from(el.children).reduce((s, c) => s + c.offsetHeight, 0) / el.clientHeight * 100));
-  $('#csCopy').onclick = async ev => { try { await navigator.clipboard.writeText(A.innerText + '\n\n' + B.innerText); ev.target.textContent = 'הועתק'; } catch (e) { ev.target.textContent = 'ההעתקה נחסמה'; } };
 }
 
 /* ---------------- search ---------------- */

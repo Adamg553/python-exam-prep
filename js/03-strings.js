@@ -596,24 +596,3 @@ DATA.glossary.push(
 [`פירוק פורמט`, `parse format key value`, `מפצלים במפריד החיצוני, אחר כך בפנימי, ואז strip, בדיקה ו-int.`, `2.7`],
 [`מופעים חופפים`, `overlapping count find`, `count לא סופרת אותם. לולאה עם <code>s.find(sub, pos + 1)</code>.`, `2.7`]
 );
-DATA.cheat.push({week: 2, title: `פרק 2ב · מחרוזות`, html: `
-<div class='cs-block'><h4>חיתוך ומתודות</h4>
-<pre>s = s.upper()   methods return NEW str
-s[a:b] a..b-1   s[:-k] cut k   s[::-1]
-find/rfind → index or -1   find(x, i)
-replace(a, '') deletes   count no overlap
-startswith endswith isalpha isupper
-isdigit: '' and '-5' → False</pre></div>
-<div class='cs-block'><h4>split, strip, join</h4>
-<pre>s.split() words   s.split(',') exact
-split('\\n') lines   ''.split(',') → ['']
-w.strip('.,!?')   ends only
-res=[]; for w in s.split(): ...append
-return ' '.join(res)   items must be str</pre></div>
-<div class='cs-block'><h4>פירוק פורמט</h4>
-<pre>k, v = part.split(':')   exactly 2
-v = v.strip(); if v.isdigit(): int(v)
-h*60+m    (end-start) % 1440
-str(h).zfill(2) + ':' + str(m).zfill(2)
-pos = s.find(x)
-while pos != -1: ...; pos=s.find(x,pos+1)</pre></div>`});

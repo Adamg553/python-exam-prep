@@ -758,16 +758,3 @@ DATA.glossary.push(
 [`משתנה גלובלי`, `global`, `נוצר מחוץ לפונקציות. מותר לקרוא אותו בפנים. לשנות אותו אפשר רק עם <code>global</code>, ובמבחן לא עושים את זה.`, `2.4`],
 [`UnboundLocalError`, `UnboundLocalError`, `<code>count += 1</code> בתוך פונקציה על משתנה גלובלי: ההשמה הופכת אותו למקומי שעוד אין לו ערך.`, `2.4`]
 );
-DATA.cheat.push({week: 2, title: `פרק 2א · פונקציות`, html: `
-<div class='cs-block'><h4>פונקציות</h4>
-<pre>def f(a, b=1):    defaults last
-    return x      stops f at once
-no return → None  print ≠ return
-lo, hi = f(n)     return lo, hi
-f(1, b=2) ok      f(b=2, 1) error</pre></div>
-<div class='cs-block'><h4>מבנה ומעקב</h4>
-<pre>exists: return True in loop, False after
-part b calls part a (copy = 0)
-tests only in main()
-assign in f → new local (global x)
-param = copy; f(x) alone loses result</pre></div>`});

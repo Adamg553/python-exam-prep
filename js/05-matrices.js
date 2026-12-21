@@ -449,7 +449,7 @@ while in_bounds(mat, r, c):
 visual: `<svg viewBox='0 0 640 272' class='viz' role='img' aria-label='שמונת השכנים של תא, ותא פינתי שחמישה משכניו מחוץ למטריצה'><g direction='ltr'><text x='150' y='20' text-anchor='middle' class='mono' style='font-size:13px'>(r, c) = (2, 2)</text><text x='490' y='20' text-anchor='middle' class='mono' style='font-size:13px'>(r, c) = (0, 0)</text><rect x='22' y='32' width='48' height='48' rx='6' class='b2'/><text x='46' y='60.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='74' y='32' width='48' height='48' rx='6' class='b2'/><text x='98' y='60.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='126' y='32' width='48' height='48' rx='6' class='b2'/><text x='150' y='60.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='178' y='32' width='48' height='48' rx='6' class='b2'/><text x='202' y='60.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='230' y='32' width='48' height='48' rx='6' class='b2'/><text x='254' y='60.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='22' y='84' width='48' height='48' rx='6' class='b2'/><text x='46' y='112.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='74' y='84' width='48' height='48' rx='6' class='b3'/><text x='98' y='112.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>-1,-1</text><rect x='126' y='84' width='48' height='48' rx='6' class='b3'/><text x='150' y='112.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>-1,0</text><rect x='178' y='84' width='48' height='48' rx='6' class='b3'/><text x='202' y='112.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>-1,+1</text><rect x='230' y='84' width='48' height='48' rx='6' class='b2'/><text x='254' y='112.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='22' y='136' width='48' height='48' rx='6' class='b2'/><text x='46' y='164.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='74' y='136' width='48' height='48' rx='6' class='b3'/><text x='98' y='164.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>0,-1</text><rect x='126' y='136' width='48' height='48' rx='6' class='b1'/><text x='150' y='164.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>0,0</text><rect x='178' y='136' width='48' height='48' rx='6' class='b3'/><text x='202' y='164.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>0,+1</text><rect x='230' y='136' width='48' height='48' rx='6' class='b2'/><text x='254' y='164.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='22' y='188' width='48' height='48' rx='6' class='b2'/><text x='46' y='216.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='74' y='188' width='48' height='48' rx='6' class='b3'/><text x='98' y='216.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>+1,-1</text><rect x='126' y='188' width='48' height='48' rx='6' class='b3'/><text x='150' y='216.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>+1,0</text><rect x='178' y='188' width='48' height='48' rx='6' class='b3'/><text x='202' y='216.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>+1,+1</text><rect x='230' y='188' width='48' height='48' rx='6' class='b2'/><text x='254' y='216.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'></text><rect x='362' y='32' width='48' height='48' rx='6' fill='none' stroke='var(--bad)' stroke-width='1.5' stroke-dasharray='5 4'/><text x='386' y='60' text-anchor='middle' class='mono' style='font-size:12px'>-1,-1</text><rect x='414' y='32' width='48' height='48' rx='6' fill='none' stroke='var(--bad)' stroke-width='1.5' stroke-dasharray='5 4'/><text x='438' y='60' text-anchor='middle' class='mono' style='font-size:12px'>-1,0</text><rect x='466' y='32' width='48' height='48' rx='6' fill='none' stroke='var(--bad)' stroke-width='1.5' stroke-dasharray='5 4'/><text x='490' y='60' text-anchor='middle' class='mono' style='font-size:12px'>-1,1</text><rect x='362' y='84' width='48' height='48' rx='6' fill='none' stroke='var(--bad)' stroke-width='1.5' stroke-dasharray='5 4'/><text x='386' y='112' text-anchor='middle' class='mono' style='font-size:12px'>0,-1</text><rect x='414' y='84' width='48' height='48' rx='6' class='b1'/><text x='438' y='112.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>0,0</text><rect x='466' y='84' width='48' height='48' rx='6' class='b3'/><text x='490' y='112.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>0,1</text><rect x='518' y='84' width='48' height='48' rx='6' class='b2'/><text x='542' y='112.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>0,2</text><rect x='570' y='84' width='48' height='48' rx='6' class='b2'/><text x='594' y='112.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>0,3</text><rect x='362' y='136' width='48' height='48' rx='6' fill='none' stroke='var(--bad)' stroke-width='1.5' stroke-dasharray='5 4'/><text x='386' y='164' text-anchor='middle' class='mono' style='font-size:12px'>1,-1</text><rect x='414' y='136' width='48' height='48' rx='6' class='b3'/><text x='438' y='164.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>1,0</text><rect x='466' y='136' width='48' height='48' rx='6' class='b3'/><text x='490' y='164.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>1,1</text><rect x='518' y='136' width='48' height='48' rx='6' class='b2'/><text x='542' y='164.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>1,2</text><rect x='570' y='136' width='48' height='48' rx='6' class='b2'/><text x='594' y='164.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>1,3</text><rect x='414' y='188' width='48' height='48' rx='6' class='b2'/><text x='438' y='216.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>2,0</text><rect x='466' y='188' width='48' height='48' rx='6' class='b2'/><text x='490' y='216.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>2,1</text><rect x='518' y='188' width='48' height='48' rx='6' class='b2'/><text x='542' y='216.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>2,2</text><rect x='570' y='188' width='48' height='48' rx='6' class='b2'/><text x='594' y='216.2' font-size='12' text-anchor='middle' class='mono' style='font-size:12px'>2,3</text><text x='150' y='262' text-anchor='middle' class='mono' style='font-size:13px'>dr, dc</text><text x='490' y='262' text-anchor='middle' class='mono' style='font-size:13px'>5 of 8 are outside</text></g></svg>
 <p>משמאל: תא פנימי עם כל 8 השכנים, ובכל אחד ההזזה dr, dc. מימין: תא פינתי. חמישה מהשכנים שלו לא קיימים (מסגרת מקווקוות), ולכולם יש אינדקס <code>-1</code>. פייתון <b>לא</b> ייתן שגיאה על <code>mat[-1][0]</code>: הוא ייקח את השורה האחרונה. לכן הבדיקה חובה.</p>`,
 steps: [
-`<b>כתוב <code>in_bounds</code></b> (או העתק אותה מדף העזר). זו פונקציית העזר הראשונה בכל שאלת שכנים.`,
+`<b>כתוב <code>in_bounds</code></b> (או העתק אותה מדף הנוסחאות). זו פונקציית העזר הראשונה בכל שאלת שכנים.`,
 `<b>4 או 8?</b> "סמוך אופקית או אנכית" → 4. "גם באלכסון" או "מכל הכיוונים" → 8.`,
 `<b>חשב את התא החדש למשתנים</b> <code>nr</code>, <code>nc</code>. אל תשנה את r ו-c עצמם, כי צריך אותם לשכן הבא.`,
 `<b>קודם גבולות, אחר כך ערך.</b> ורק אז סופרים, אוספים או משווים.`,
@@ -1087,49 +1087,3 @@ DATA.glossary.push(
 [`שורות באורכים שונים`, `jagged rows`, `תמיד <code>len(mat[r])</code>, לא <code>len(mat[0])</code>. שורה ריקה היא מקרה חוקי.`, `4.4`],
 [`העתק של מטריצה`, `deep copy row[:]`, `מעתיקים כל שורה: <code>new.append(row[:])</code>. <code>mat[:]</code> משאיר שורות משותפות.`, `4.5`]
 );
-DATA.cheat.push({week: 4, title: `פרק 4 · מטריצות`, html: `
-<div class='cs-block'><h4>גישה ובנייה</h4>
-<pre>mat[r][c]  len(mat)=rows  len(mat[r])=cols
-per row: r outside | per col: c outside
-new = []
-for r in ...: row = []; ...; new.append(row)
-[[0]*c]*r → same row! never
-copy: for row in mat: new.append(row[:])</pre></div>
-<div class='cs-block'><h4>צורות (n = len(mat))</h4>
-<pre>main mat[i][i]   second mat[i][n-1-i]
-below: range(r)  above: range(r+1, n)
-frame: r==0 or r==rows-1
-       or c==0 or c==cols-1
-snake: r%2==1 → range(cols-1, -1, -1)
-ring k: k .. n-1-k,  (n+1)//2 rings</pre></div>
-<div class='cs-block'><h4>שכבות ומסגרות (levels)</h4>
-<pre>level (from 1), any rows x cols:
- min(r, c, R-1-r, C-1-c) + 1
-ring k (from 0) = level k+1:
- top=k   bottom=R-1-k
- left=k  right=C-1-k
- r in range(top, bottom+1)
- c in range(left, right+1)
- on ring: r==top or r==bottom
-       or c==left or c==right
-rings: (min(R, C)+1)//2
-corner (square): min(r, c)+1</pre></div>
-<div class='cs-block'><h4>שכנים</h4>
-<pre>def in_bounds(mat, r, c):
-  return 0&lt;=r&lt;len(mat) and 0&lt;=c&lt;len(mat[r])
-for dr in range(-1, 2):
-  for dc in range(-1, 2):
-    if dr == 0 and dc == 0: continue
-    if in_bounds(mat, r+dr, c+dc): ...
-mat[-1] = last row, no error!</pre></div>
-<div class='cs-block'><h4>סריקה רציפה</h4>
-<pre>k = r*cols + c   r = k//cols  c = k%cols
-jagged: always len(mat[r])
-k = c + sum of len(mat[i]) for i &lt; r
-prev/cur/best: init BEFORE both loops
-return r, c  leaves both loops</pre></div>
-<div class='cs-block'><h4>במקום</h4>
-<pre>rows: mat[i], mat[j] = mat[j], mat[i]
-transpose: c in range(r+1, n), swap
-mat = new inside f → caller unchanged
-collect first, change in a 2nd pass</pre></div>`});
