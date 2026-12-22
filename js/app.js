@@ -11,7 +11,7 @@ const save = saveLocal;
 /* ---------------- backup: progress lives in this browser (localStorage); a file moves it between computers ---------------- */
 const sent = {};
 function mergeBackup(main, codes){
-  let changedLocal = false, needMain = false;
+  let [changedLocal, needMain] = mergeMock(main && main.mock);
   const ce = (main && main.ex) || {}, cq = (main && main.quiz) || {};
   for (const id of new Set([...Object.keys(ce), ...Object.keys(S.ex)])) {
     const a = S.ex[id] || {pass:false, hints:0, sol:false}, b = ce[id] || {pass:false, hints:0, sol:false};
@@ -30,7 +30,7 @@ function mergeBackup(main, codes){
   return {changedLocal, needMain};
 }
 function exportBackup(){
-  const url = URL.createObjectURL(new Blob([JSON.stringify({app: KEY, saved: new Date().toISOString(), ex: S.ex, quiz: S.quiz, code: S.code, codeT: S.codeT}, null, 1)], {type: 'application/json'}));
+  const url = URL.createObjectURL(new Blob([JSON.stringify({app: KEY, saved: new Date().toISOString(), ex: S.ex, quiz: S.quiz, mock: S.mock, code: S.code, codeT: S.codeT}, null, 1)], {type: 'application/json'}));
   const a = document.createElement('a'); a.href = url; a.download = 'python-prep-backup-' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
   $('#bkMsg').textContent = 'הגיבוי ירד לתיקיית ההורדות';
@@ -41,7 +41,7 @@ async function importBackup(file){
     const d = JSON.parse(await file.text());
     if (!isObj(d) || d.app !== KEY || !isObj(d.ex) || !isObj(d.code)) throw new Error('not a backup');
     const codes = {}; for (const k of Object.keys(d.code)) codes[k] = {v: String(d.code[k]), t: +(d.codeT || {})[k] || 0};
-    mergeBackup({ex: d.ex, quiz: isObj(d.quiz) ? d.quiz : {}}, codes);
+    mergeBackup({ex: d.ex, quiz: isObj(d.quiz) ? d.quiz : {}, mock: isObj(d.mock) ? d.mock : {}}, codes);
     saveLocal(); route(); $('#bkMsg').textContent = 'הגיבוי נטען';
   } catch (e) { $('#bkMsg').textContent = 'הקובץ הזה הוא לא גיבוי של הדף'; }
 }
@@ -66,7 +66,7 @@ function unitDone(u){ const c = u.exercises.filter(e => e.core); return [c.filte
 /* the recommended path: every question type comes back a chapter or two after it was learned */
 const QN = {1: ['רקורסיה', 20], 2: ['מחרוזות', 15], 3: ['רשימות ומטריצות', 35], 4: ['מבני נתונים', 30]};
 const qLabel = e => `שאלה ${e.q} · ${QN[e.q][0]} · ${QN[e.q][1]} נק'`;
-const PATH = [['17 עד 23.12', ['1','2a','2b','3']], ['24.12 עד 6.1', ['4','m2']], ['7 עד 13.1', ['5']], ['14 עד 20.1', ['6','m3']], ['21 עד 27.1', ['m4','m1','8.1']], ['מ-28.1', ['8.2','real']]];
+const PATH = [['17 עד 23.12', ['1','2a','2b','3']], ['24.12 עד 6.1', ['4','m2']], ['7 עד 13.1', ['5']], ['14 עד 20.1', ['6','m3']], ['21 עד 27.1', ['m4','m1','8.1']], ['מ-28.1', ['8.2','8.3','8.4','real']]];
 const stageEx = k => k[0] === 'm' ? EX.filter(e => e.unit === '7.1' && e.q === +k[1]) : k.includes('.') ? unitById[k].exercises : EX.filter(e => e.core && unitById[e.unit].week === k);
 const stageHash = k => k[0] === 'm' ? exHash((stageEx(k).find(e => !passed(e)) || stageEx(k)[0]).id) : k.includes('.') ? 'u' + k.replace('.', '-') : k === 'real' ? 'w8' : 'w' + k;
 const stageName = k => k[0] === 'm' ? `חזרה ברמת מבחן: ${QN[k[1]][0]}` : k.includes('.') ? unitById[k].title : k === 'real' ? 'המבחנים האמיתיים' : `פרק ${secOf(k).n} · ${secOf(k).short}`;
@@ -107,11 +107,11 @@ function route(){
   if (tab[0] === 'w' && !secOf(tab.slice(1))) tab = 'plan';
   renderTabs(tab);
   if (tab === 'basics') viewBasics(null); else if (tab === 'analysis') viewAnalysis(); else if (tab === 'sheet') viewSheet();
-  else if (tab === 'w7') viewMixed(ex); else if (tab === 'w8') viewMocks(unit);
+  else if (tab === 'w7') viewMixed(ex); else if (tab === 'w8') viewMocks(unit, ex);
   else if (tab[0] === 'w') viewWeek(tab.slice(1), unit, ex);
   else viewPlan();
   refreshProgress();
-  if (ex && (tab !== 'w7' || innerWidth <= 900)) { const el = document.getElementById('ex-' + ex.id.replaceAll('.', '-')); if (el) { const d = el.closest('details.extra'); if (d) d.open = true; setTimeout(() => el.scrollIntoView(), 30); } }
+  if (ex && tab !== 'w8' && (tab !== 'w7' || innerWidth <= 900)) { const el = document.getElementById('ex-' + ex.id.replaceAll('.', '-')); if (el) { const d = el.closest('details.extra'); if (d) d.open = true; setTimeout(() => el.scrollIntoView(), 30); } }
 }
 const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { go(b.dataset.k); window.scrollTo(0, 0); } });
@@ -142,7 +142,7 @@ function viewPlan(){
       <ul class="rules"><li>תשובה נכונה בכל המקרים, כולל ריק, שוויון ו"לא נמצא".</li><li>עמידה בכללי השאלה: סעיף ב' קורא לסעיף א', רקורסיה בלי לולאות, פונקציות מובנות במחרוזות.</li><li>פתרון שעובד אבל שובר כלל לא מסומן כעבר, כי במבחן הוא מאבד נקודות.</li></ul></div>
   </div>
   <div class="sec"><h3>כללי המבחן</h3><ul class="rules">${DATA.rules.map(r => `<li>${r}</li>`).join('')}</ul>
-  <p><a href="#analysis">לניתוח המלא של 6 המבחנים ←</a></p></div>`;
+  <p><a href="#analysis">לניתוח המלא של המבחנים ←</a></p></div>`;
   if (n) $('#goNext').onclick = () => { go(n.h); };
   $('#view').querySelectorAll('[data-redo]').forEach(b => b.onclick = () => startRedo(b.dataset.redo));
 }
@@ -154,9 +154,12 @@ function viewAnalysis(){
   const rows = DATA.exams.map(r => `<tr><td style="white-space:nowrap">${r[0]} ${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><b>${r[4]}</b><br><span style="color:var(--mut)">${r[5]}</span></td><td>${r[6]}</td><td style="color:var(--mut)">${r[7]}</td></tr>`).join('');
   const topicPts = {}; DATA.exams.filter(r => r[0] !== '2024').forEach(r => topicPts[r[2]] = r[4]);
   $('#view').innerHTML = `
-  <h2 class="pg">ניתוח 6 המבחנים הקודמים</h2>
+  <h2 class="pg">ניתוח המבחנים הקודמים</h2>
   <p class="lead">6 שאלונים (2024–2026, שאלון X ושאלון Y בכל שנה), 24 שאלות. כל שאלה מופתה לנושא ולסוג. התיאורים כאן הם סיכום קצר לצורך המיפוי. את השאלונים עצמם פותרים ב<a href="#w8">פרק המבחנים</a>.</p>
   <div class="sec"><h3>מבנה המבחן וכללי הניקוד</h3><ul class="rules">${DATA.rules.map(r => `<li>${r}</li>`).join('')}</ul></div>
+  <div class="sec"><h3>מה השתנה במבחנים האחרונים (2026 סמסטר ג')</h3><p>שני שאלונים חדשים, X ו-Y, שעוד לא נספרים במיפוי שלמטה. הנושאים והניקוד אותם הדברים, ושני דברים שונים:</p><ul class="rules">
+    <li><b>הסדר:</b> שאלה 3 היא מבני נתונים (13 + 17), ושאלה 4 היא שאלת ה-35.</li>
+    <li><b>שאלת ה-35 מפורקת לחמש פונקציות קצרות</b> (5 + 5 + 5 + 10 + 10), וכל אחת משתמשת בקודמות. מי שנתקע באמצע עדיין אוסף נקודות מהסעיפים הקלים. מבחני הדמה ג' ו-ד' בנויים ככה.</li></ul></div>
   <div class="sec"><h3>התבניות שחוזרות הכי הרבה</h3><div class="grid2">${bars}</div></div>
   <div class="sec"><h3>מה זה אומר על ההכנה</h3><ul class="rules">
     <li><b>ארבעה נושאים שווים את כל המבחן:</b> רקורסיה (20) + מחרוזות (15) + מטריצות ורשימות (35) + מבני נתונים (30). יסודות, תנאים ולולאות לא נשאלים לבד, אבל הם בתוך כל שאלה. לכן היסודות הם דף ריענון, והזמן הולך לפי הניקוד.</li>
@@ -230,50 +233,197 @@ function viewMixed(ex){
   bindEx(cur);
 }
 
-/* full practice exams: hints and solutions stay closed until the exam is handed in */
+/* mock exams: a VPL-style file per question, no answers until the exam is handed in, then a score by the exam's own grading rules */
 S.mock = S.mock || {};
-const PAST = [['2026','X'],['2026','Y'],['2025','X'],['2025','Y'],['2024','X'],['2024','Y']];
+const PAST = [['2026 סמסטר ג\'','X','2026c'],['2026 סמסטר ג\'','Y','2026c'],['2026','X'],['2026','Y'],['2025','X'],['2025','Y'],['2024','X'],['2024','Y']];
+const FULL_MIN = 180, CH = {1: ['w6', 'פרק 6 · רקורסיה'], 2: ['w2b', 'פרק 2ב · מחרוזות'], 3: ['w4', 'פרקים 3 ו-4 · רשימות ומטריצות'], 4: ['w5', 'פרק 5 · מילונים']};
 const clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, '0')).join(':'); };
-function mockScore(u){ return u.exercises.reduce((a, e) => a + (S.quiz['q' + e.id] ? S.quiz['q' + e.id].score : 0), 0); }
-function viewMocks(id){
-  if (id) return viewMock(unitById[id]);
-  $('#view').innerHTML = `<h2 class="pg">מבחנים מלאים</h2>
-  <p class="lead">כאן בודקים אם אתה מוכן: ארבע שאלות ברצף, עם דף הנוסחאות בלבד. מתחילים בשני מבחני התרגול, ומסיימים במבחנים האמיתיים.</p>
-  <div class="sec"><h3>מבחני תרגול</h3><div class="grid2">${unitsOf('8').map(u => { const r = S.quiz[u.id], m = S.mock[u.id];
-    return `<div class="box"><h3 style="font-size:18px">${u.title}</h3><p style="margin:6px 0">20 + 15 + 35 + 30 נקודות, במבנה של המבחן מאז 2025.</p>${r ? `<p style="margin:6px 0">הציון האחרון: <b>${r.score}</b> (משוער)</p>` : ''}<button class="btn pri" data-m="${u.id}">${m && m.start && !m.end ? 'להמשיך את המבחן' : r ? 'לפתוח' : 'לפתוח את המבחן'}</button></div>`; }).join('')}</div></div>
+const mSave = m => { m.t = Math.max(Date.now(), (m.t || 0) + 1); save(); };
+const mQs = (u, m) => u.exercises.filter(e => !m.only || m.only === e.id);
+const mOn = m => !!m && !!m.start && !m.end;
+const qNum = e => e.id.split('.')[2];
+const pt = x => Math.round(x * 10) / 10;
+let grading = '', mockQ = {};
+function mergeMock(theirs){   /* newest attempt wins, per exam */
+  let l = false, r = false; if (!theirs || typeof theirs !== 'object') theirs = {};
+  for (const id of new Set([...Object.keys(theirs), ...Object.keys(S.mock)])) { const a = (S.mock[id] || {}).t || 0, b = (theirs[id] || {}).t || 0; if (b > a) { S.mock[id] = theirs[id]; l = true; } else if (a > b) r = true; }
+  return [l, r];
+}
+function viewMocks(id, ex){
+  if (id) return viewMock(unitById[id], ex);
+  const us = unitsOf('8');
+  const cell = e => { const u = unitById[e.unit], m = S.mock[u.id] || {}, r = S.quiz['q' + e.id], live = mOn(m) && mQs(u, m).includes(e);
+    return `<td><a href="#${exHash(e.id)}">${u.title.replace('מבחן דמה ', '')} · ${e.title}</a><br><span class="pill ${r ? '' : 'off'}">${live ? 'באמצע' : r ? `${r.score}/${r.total}` : 'לא נפתר'}</span></td>`; };
+  $('#view').innerHTML = `<h2 class="pg">מבחני דמה</h2>
+  <p class="lead">קובץ כמו ב-VPL, שעון, ובלי תשובות עד ההגשה. אחרי ההגשה מקבלים ציון לפי כללי הבדיקה של המבחן, עם פירוט על מה ירדו נקודות.</p>
+  <div class="sec"><h3>מבחן מלא</h3><div class="grid2">${us.map(u => { const m = S.mock[u.id] || {}, r = S.quiz[u.id];
+    return `<div class="box"><h3 style="font-size:18px">${u.title}</h3><p style="margin:6px 0">${u.exercises.map(e => e.points).join(' + ')} נקודות. ${u.exercises.some(e => e.pts && e.pts.length > 2) ? 'במבנה של המבחן האחרון (2026 סמסטר ג\'): שאלה 4 בנויה מחמש פונקציות קצרות.' : 'במבנה של 2025 ו-2026 סמסטר א\'.'}</p>${r ? `<p style="margin:6px 0">הציון האחרון במבחן מלא: <b>${r.score}</b></p>` : ''}<button class="btn ${mOn(m) || !r ? 'pri' : ''}" data-m="${u.id}">${mOn(m) ? 'להמשיך' : 'לפתוח'}</button></div>`; }).join('')}</div></div>
+  <div class="sec"><h3>שאלה אחת, בתנאי מבחן</h3><p class="note" style="margin-top:-4px">למי שעוד לא סיים את כל החומר: בוחרים נושא שכבר נלמד ופותרים רק אותו, עם שעון יחסי לניקוד. כדאי להשאיר לפחות שני מבחנים שלמים שלא נגעת בהם לסוף ההכנה.</p>
+  <div class="scroll"><table><tbody>${[2, 3, 4, 1].map(q => `<tr><th>${QN[q][0]}<br><span style="font-weight:400">${QN[q][1]} נק'</span></th>${us.map(u => cell(u.exercises.find(e => e.q === q))).join('')}</tr>`).join('')}</tbody></table></div></div>
+  <div class="sec"><h3>איך הציון מחושב</h3><ul class="rules">
+    <li><b>בדיקות נסתרות:</b> כל סעיף נבדק לבד על קלטים שלא רואים מראש, והנקודות שלו ניתנות לפי כמה מהן עברו.</li>
+    <li><b>כללי השאלה:</b> רקורסיה עם לולאה או בלי קריאה עצמית מקבלת 0, וגם סעיף שחייב לקרוא לסעיף קודם ולא קורא. פתרון רקורסיבי עם חיתוך, או מחרוזות בלי הפונקציות המובנות, מקבל חצי.</li>
+    <li><b>קוד שלא רץ:</b> לכל היותר 75% מנקודות השאלה.</li>
+    <li><b>קוד מחוץ לפונקציה:</b> 5 נקודות פחות מהציון הסופי.</li>
+    <li><b>קריאות ויעילות:</b> במבחן בודק אנושי מוריד גם על אלה, ולא פורסם כמה. כאן מקבלים הערות, בלי הורדה. מצד שני, בודק אנושי יכול לתת נקודות על דרך נכונה גם כשהתוצאה שגויה, וכאן זה לא קורה.</li></ul></div>
   <div class="sec"><h3>איך עובדים בזמן המבחן</h3><ol class="steps">
     <li><b>קרא את כל ארבע השאלות</b> והתחל מזו שאתה הכי בטוח בה. אין חובה לפתור לפי הסדר.</li>
-    <li><b>חלק את הזמן לפי הנקודות:</b> שאלה 3 (35 נק') שווה בערך שליש מהזמן, ושאלה 2 (15 נק') בערך שביעית.</li>
-    <li><b>לפני הקוד, שלוש תשובות:</b> מה מחזירים כשריק, כשלא נמצא ובשוויון.</li>
-    <li><b>נתקעת בסעיף א'?</b> עבור לסעיף ב' וקרא לסעיף א' כאילו הוא עובד. מותר להניח את זה, והנקודות של ב' נפרדות.</li>
-    <li><b>קוד שלא רץ מקבל עד 75%.</b> עדיף פתרון חלקי שרץ על פתרון שלם עם שגיאה. שמור והרץ כל כמה דקות.</li></ol></div>
-  <div class="sec"><h3>המבחנים האמיתיים</h3><p>השאלונים והפתרונות נמצאים <a href="https://www.kerenkalif.co.il/exams/10116" target="_blank" rel="noopener">באתר של קרן כליף</a>. פתור כל מבחן ב-PyCharm עם שעון, ורק אחר כך פתח את הפתרון. התחל מהחדשים, כי הם הכי קרובים למבנה הנוכחי, ורשום כאן את הציון.</p>
-  <table style="max-width:460px"><thead><tr><th>שאלון</th><th>הציון שלך (0–100)</th></tr></thead><tbody>${PAST.map(([y, v]) => { const r = S.quiz['px' + y + v]; return `<tr><td>${y} ${v}</td><td><input class="pxs" type="number" min="0" max="100" inputmode="numeric" data-k="px${y}${v}" aria-label="ציון ${y} ${v}" value="${r ? r.score : ''}"></td></tr>`; }).join('')}</tbody></table></div>`;
+    <li><b>חלק את הזמן לפי הנקודות:</b> השאלה של 35 נק' שווה בערך שליש מהזמן, ושאלת המחרוזות (15 נק') בערך שביעית.</li>
+    <li><b>לפני הקוד, שלוש תשובות:</b> מה מחזירים כשריק, כשלא נמצא ובשוויון. אחר כך כתוב אותן כבדיקות ב-<code>main</code>.</li>
+    <li><b>נתקעת בסעיף א'?</b> עבור לסעיף ב' וקרא לסעיף א' כאילו הוא עובד. הנקודות של ב' נפרדות.</li>
+    <li><b>עדיף פתרון חלקי שרץ</b> על פתרון שלם עם שגיאה. הרץ כל כמה דקות.</li></ol></div>
+  <div class="sec"><h3>המבחנים האמיתיים</h3><p>השאלונים והפתרונות נמצאים <a href="https://www.kerenkalif.co.il/exams/10116" target="_blank" rel="noopener">באתר של קרן כליף</a>. פתור כל מבחן ב-PyCharm עם שעון, ורק אחר כך פתח את הפתרון. התחל מהישנים ושמור את החדשים לסוף, כי הם הכי קרובים למבחן שלך. רשום כאן את הציון.</p>
+  <table style="max-width:460px"><thead><tr><th>שאלון</th><th>הציון שלך (0–100)</th></tr></thead><tbody>${PAST.map(([y, v, k]) => { const r = S.quiz['px' + (k || y) + v]; return `<tr><td>${y} ${v}</td><td><input class="pxs" type="number" min="0" max="100" inputmode="numeric" data-k="px${k || y}${v}" aria-label="ציון ${y} ${v}" value="${r ? r.score : ''}"></td></tr>`; }).join('')}</tbody></table></div>`;
   $('#view').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { go('u' + b.dataset.m.replace('.', '-')); window.scrollTo(0, 0); });
   $('#view').querySelectorAll('.pxs').forEach(i => i.onchange = () => { if (i.value === '') { delete S.quiz[i.dataset.k]; } else { const v = Math.max(0, Math.min(100, Math.round(+i.value || 0))); i.value = v; S.quiz[i.dataset.k] = {score: v, total: 100}; } save(); });
 }
-function viewMock(u){
-  const m = S.mock[u.id] = S.mock[u.id] || {}; const done = !!m.end || (!m.start && !!S.quiz[u.id]), on = !!m.start && !m.end;
-  const head = `<p><a href="#w8">→ לכל המבחנים</a></p><h2 class="pg">${u.title}</h2>`;
-  if (!on && !done) {
-    $('#view').innerHTML = head + `<p class="lead">ארבע שאלות, 100 נקודות. הרמזים והפתרונות נפתחים רק אחרי ההגשה, והשעון סופר קדימה מרגע ההתחלה.</p>
-      <div class="box"><ul class="rules"><li>רק דף הנוסחאות לידך.</li><li>"בדיקה" פתוחה לאורך כל המבחן, והניקוד הוא לפי הבדיקה האחרונה של כל שאלה.</li><li>סעיף ב' שלא קורא לסעיף א' מקבל 0, וכך גם רקורסיה עם לולאה.</li></ul><button class="btn pri" id="mStart">התחל מבחן</button></div>`;
-    $('#mStart').onclick = () => { m.start = Date.now(); delete m.end; save(); route(); window.scrollTo(0, 0); };
-    return; }
-  const row = e => { const r = S.quiz['q' + e.id]; return `<tr><td>${e.id.split('.')[2]}</td><td>${QN[e.q][0]}</td><td>${r ? r.score : 0}/${e.points}</td></tr>`; };
-  $('#view').innerHTML = head + (done ? `<div class="qscore" style="margin:14px 0">ציון משוער: <b>${mockScore(u)}</b>${m.start ? `<span>זמן: ${clock(m.end - m.start)}</span>` : ''}<button class="btn" id="mAgain">להתחיל מחדש</button></div>
-      <table style="max-width:460px"><thead><tr><th>שאלה</th><th>נושא</th><th>נקודות</th></tr></thead><tbody>${u.exercises.map(row).join('')}</tbody></table>
-      <p class="note">הציון לפי הבדיקות והכללים בלבד. במבחן בודקים גם קריאות ויעילות. הרמזים והפתרונות פתוחים עכשיו.</p>`
-    : `<div class="mbar"><span>זמן: <b id="mClock" dir="ltr">${clock(Date.now() - m.start)}</b></span><button class="btn pri" id="mEnd">הגשה וציון</button></div>`)
-    + `<div class="${on ? 'mocking' : ''}">${u.exercises.map(exHTML).join('')}</div>`;
-  bindAll(u.exercises);
-  if (on) { ticker = setInterval(() => { const c = $('#mClock'); if (c) c.textContent = clock(Date.now() - m.start); }, 1000);
-    let armed = false; $('#mEnd').onclick = ev => { const left = u.exercises.filter(e => !S.quiz['q' + e.id]).length;
-      if (!armed) { armed = true; ev.target.textContent = left ? `יש ${left} שאלות שלא נבדקו. להגיש בכל זאת?` : 'להגיש? לחץ שוב'; return; }
-      m.end = Date.now(); S.quiz[u.id] = {score: mockScore(u), total: 100}; save(); route(); window.scrollTo(0, 0); }; }
-  else { let armed = false; $('#mAgain').onclick = ev => { if (!armed) { armed = true; ev.target.textContent = 'הקוד של המבחן הזה יימחק. לחץ שוב'; return; }
-      u.exercises.forEach(e => { delete S.quiz['q' + e.id]; S.code[e.id] = e.starter; S.codeT[e.id] = Date.now(); const st = exState(e.id); st.sol = false; st.hints = 0; });
-      delete S.quiz[u.id]; S.mock[u.id] = {start: Date.now()}; save(); route(); window.scrollTo(0, 0); }; }
+function viewMock(u, ex){
+  const m = S.mock[u.id] = S.mock[u.id] || {};
+  const head = `<p><a href="#w8">→ לכל מבחני הדמה</a></p><h2 class="pg">${u.title}</h2>`;
+  if (grading === u.id) { $('#view').innerHTML = head + '<div class="box" role="status"><b>בודק את המבחן…</b> מריץ את הבדיקות הנסתרות על כל שאלה.</div>'; return; }
+  if (mOn(m)) return viewMockOn(u, m, head, ex);
+  if (m.end && m.rep && (!ex || m.rep[ex.id]) && mockQ.fresh !== u.id) return viewMockDone(u, m, head, ex);
+  mockQ.fresh = ''; viewMockStart(u, m, head, ex);
+}
+function viewMockStart(u, m, head, ex){
+  const qmin = e => Math.round(e.points * FULL_MIN / 100 / 5) * 5; let only = ex ? ex.id : '';
+  $('#view').innerHTML = head + `<p class="lead">עד ההגשה אפשר רק לכתוב ולהריץ, כמו במבחן. הבדיקות, הרמזים והפתרונות נפתחים אחריה.</p>
+    <div class="box"><h3 style="font-size:18px">מה פותרים</h3><div class="mpick" role="group" aria-label="מה פותרים"><button class="btn" data-o="">כל המבחן · 100 נק'</button>${u.exercises.map(e => `<button class="btn" data-o="${e.id}">שאלה ${qNum(e)} · ${QN[e.q][0]} · ${e.points} נק'</button>`).join('')}</div>
+      <h3 style="font-size:18px;margin-top:16px"><label for="mDur">כמה זמן</label></h3><select id="mDur" class="msel"></select>
+      <p class="note">משך המבחן לא כתוב בשאלונים, אז בחר לפי מה שהמרצה אמר. בסוף הזמן המבחן מוגש לבד.</p>
+      <ul class="rules"><li>רק דף הנוסחאות לידך.</li><li>בכל קובץ יש <code>check</code> ו-<code>main</code> עם הדוגמאות מהשאלה. את מקרי הקצה מוסיפים לבד, ורק בתוך <code>main</code>.</li><li>"הרץ" מראה רק את מה ש-<code>main</code> מדפיסה: OK או FAIL.</li><li>הקוד נשמר תוך כדי. השעון ממשיך גם אם סוגרים את הדף.</li></ul>
+      <button class="btn pri" id="mStart">להתחיל</button>${m.end && m.rep ? ' <button class="btn" id="mLast">לדוח של הניסיון האחרון</button>' : ''}</div>${histHTML(m)}`;
+  const paint = () => { $('#view').querySelectorAll('[data-o]').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === only));
+    const e = exById[only], full = e ? qmin(e) : FULL_MIN;
+    $('#mDur').innerHTML = (e ? [full, Math.round(full * .8 / 5) * 5, Math.round(full * 1.5 / 5) * 5] : [180, 150, 120, 210]).map(x => `<option value="${x}">${x >= 60 && !(x % 30) ? (x / 60) + ' שעות' : x + ' דקות'}</option>`).join('') + '<option value="0">בלי הגבלה, רק למדוד</option>'; armed = false; $('#mStart').textContent = 'להתחיל'; };
+  let armed = false; $('.mpick').onclick = ev => { const b = ev.target.closest('[data-o]'); if (b) { only = b.dataset.o; paint(); } }; paint();
+  if ($('#mLast')) $('#mLast').onclick = () => { go('u' + u.id.replace('.', '-')); };
+  $('#mStart').onclick = ev => { const qs = u.exercises.filter(e => !only || e.id === only);
+    const old = qs.some(e => { const c = (S.code[e.id] || '').trim(); return c && c !== e.starter.trim() && c !== e.vpl.trim(); });
+    if (old && !armed) { armed = true; ev.target.textContent = 'הקוד הקודם בשאלות האלה יימחק. להתחיל?'; return; }
+    qs.forEach(e => { S.code[e.id] = e.vpl; S.codeT[e.id] = Date.now(); delete S.code[e.id + '#calls']; Object.assign(exState(e.id), {sol: false, hints: 0}); });
+    S.mock[u.id] = {start: Date.now(), dur: +$('#mDur').value, only, hist: m.hist || []}; mSave(S.mock[u.id]); mockQ[u.id] = qs[0].id; go('u' + u.id.replace('.', '-')); window.scrollTo(0, 0); };
+}
+const histHTML = m => (m.hist || []).length ? `<div class="sec"><h3>ניסיונות קודמים</h3><table style="max-width:560px"><thead><tr><th>מתי</th><th>מה</th><th>ציון</th><th>זמן</th></tr></thead><tbody>${m.hist.slice().reverse().map(h => `<tr><td>${new Date(h.at).toLocaleDateString('he-IL')}</td><td>${h.only ? 'שאלה ' + h.only.split('.')[2] : 'כל המבחן'}</td><td><b>${h.score}</b> מתוך ${h.total}</td><td dir="ltr" style="text-align:right">${clock(h.ms)}</td></tr>`).join('')}</tbody></table></div>` : '';
+function viewMockOn(u, m, head, ex){
+  const qs = mQs(u, m), end = m.dur ? m.start + m.dur * 6e4 : 0;
+  if (end && Date.now() >= end) { submitMock(u, m); return; }
+  if (ex && qs.includes(ex)) mockQ[u.id] = ex.id;
+  if (!qs.some(e => e.id === mockQ[u.id])) mockQ[u.id] = qs[0].id;
+  $('#view').innerHTML = head + `<div class="mbar"><span>${m.dur ? 'נשאר' : 'עבר'}: <b id="mClock" dir="ltr"></b></span>${qs.length > 1 ? `<span class="mnav">${qs.map(e => `<button class="btn" data-q="${e.id}">שאלה ${qNum(e)} · ${e.points}</button>`).join('')}</span>` : ''}<button class="btn pri" id="mEnd">הגשה</button></div>
+    <div class="mocking">${qs.map(examHTML).join('')}</div>`;
+  bindAll(qs);
+  const show = id => { mockQ[u.id] = id; qs.forEach(e => { const el = document.getElementById('ex-' + e.id.replaceAll('.', '-')); el.hidden = e.id !== id; if (e.id === id) { const t = el.querySelector('textarea.ed'); if (t.fit) t.fit(); } });
+    $('#view').querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === id)); };
+  show(mockQ[u.id]);
+  if ($('.mnav')) $('.mnav').onclick = ev => { const b = ev.target.closest('[data-q]'); if (b) show(b.dataset.q); };
+  const tick = () => { const c = $('#mClock'); if (!c) return; const now = Date.now(); c.textContent = clock(end ? end - now : now - m.start); c.classList.toggle('late', !!end && end - now < 6e5); if (end && now >= end) { clearInterval(ticker); submitMock(u, m); } };
+  tick(); ticker = setInterval(tick, 1000);
+  let armed = false; $('#mEnd').onclick = ev => { if (!armed) { armed = true; const left = qs.filter(e => (S.code[e.id] || '').trim() === e.vpl.trim()).length; ev.target.textContent = left ? `${left === 1 ? 'שאלה אחת ריקה' : left + ' שאלות ריקות'}. להגיש בכל זאת?` : 'להגיש? לחץ שוב'; return; } submitMock(u, m); };
+}
+function examHTML(e){
+  return `<div class="ex" id="ex-${e.id.replaceAll('.', '-')}"><div class="ex-h"><span class="ex-id">שאלה ${qNum(e)}</span><h4>${e.title}</h4><span class="pill">${QN[e.q][0]} · ${e.points} נק'</span></div>
+    <div class="ex-b"><div>${e.statement}</div><div class="io-l">דוגמאות:</div><pre>${esc(e.io)}</pre>
+      <div class="lab"><span dir="ltr">q${qNum(e)}.py</span><span>Ctrl+Enter להרצה</span></div>
+      <textarea class="ed" data-r="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="קוד">${esc(S.code[e.id] != null ? S.code[e.id] : e.vpl)}</textarea>
+      <textarea data-r="stdin" hidden></textarea>
+      <div class="btns"><button class="btn pri" data-a="run">▶ הרץ</button></div><div class="helpb" data-r="sol"></div><div class="out" data-r="out"></div></div></div>`;
+}
+/* ---- grading ---- */
+async function submitMock(u, m){
+  if (grading) return; grading = u.id; clearInterval(ticker);
+  const now = Date.now(), stop = m.dur ? Math.min(now, m.start + m.dur * 6e4) : now; const at = location.hash; viewMock(u);
+  try {
+    const rep = {}; for (const e of mQs(u, m)) rep[e.id] = await gradeEx(e, S.code[e.id] || '', false);
+    m.rep = rep; m.end = stop; const t = mockTotal(u, m);
+    m.hist = (m.hist || []).concat({at: stop, only: m.only || '', score: t.score, total: t.total, ms: stop - m.start}).slice(-10);
+    keepScores(u, m); mSave(m);
+  } finally { grading = ''; }
+  if (location.hash === at) { route(); window.scrollTo(0, 0); }
+}
+function mockTotal(u, m){
+  const qs = mQs(u, m), raw = qs.reduce((a, e) => a + m.rep[e.id].score, 0), top = !m.only && qs.some(e => m.rep[e.id].top);
+  return {score: Math.max(0, Math.round(raw) - (top ? 5 : 0)), total: qs.reduce((a, e) => a + e.points, 0), top};
+}
+function keepScores(u, m){
+  mQs(u, m).forEach(e => { const r = m.rep[e.id]; S.quiz['q' + e.id] = {score: Math.round(r.score), total: e.points};
+    if (r.score >= e.points) { const st = exState(e.id); st.pass = true; st.redo = false; st.r = Math.max(Date.now(), (st.r || 0) + 1); st.at = Date.now(); } });
+  if (!m.only) { const t = mockTotal(u, m); S.quiz[u.id] = {score: t.score, total: 100}; }
+}
+const fnsOf = e => [...e.starter.matchAll(/^def (\w+)/gm)].map(x => x[1]);
+const partOf = (e, t) => { const s = (t.x || '') + t.c; let k = 0; fnsOf(e).forEach((g, j) => { if (new RegExp('\\b' + g + '\\(').test(s)) k = j; }); return k; };
+/* lines that run outside any function. def, import and the closing "if __name__" block are fine */
+function topLevel(code){
+  const out = []; let open = 0, skip = false;
+  for (const l of cleanPy(code).split('\n')) { const was = open; for (const ch of l) { if ('([{'.includes(ch)) open++; else if (')]}'.includes(ch)) open = Math.max(0, open - 1); }
+    if (was || !l.trim()) continue;
+    if (/^\s/.test(l)) continue;
+    skip = /^(def|class|import|from|@)\b|^@|^if\s+__name__\s*==|^main\s*\(\s*\)\s*$|^""\s*$|^pass\s*$/.test(l);
+    if (!skip) out.push(l.trim()); }
+  return out;
+}
+/* the student's file without the call to main, so an endless loop in main cannot fail the hidden tests */
+const noMain = code => code.replace(/\r/g, '').replace(/^if\s+__name__\s*==[^\n]*\n?(?:(?:[ \t]+[^\n]*)?(?:\n|$))*/gm, '').replace(/^main\s*\(\s*\)[ \t]*(#[^\n]*)?$/gm, '');
+function styleNotes(code, e){
+  const body = {}, out = []; let name = null;
+  for (const l of cleanPy(code).split('\n')) { const d = l.match(/^def\s+(\w+)/); if (d) { name = d[1]; body[name] = [l.slice(l.indexOf(')') + 1)]; } else if (/^\S/.test(l)) name = null; else if (name && l.trim()) body[name].push(l); }
+  const mine = Object.keys(body).filter(f => f !== 'main' && f !== 'check'), roots = fnsOf(e), txt = f => body[f].join('\n');
+  const c = x => `<code>${esc(x)}</code>`;
+  for (const f of mine) {
+    if (/\bprint\s*\(/.test(txt(f))) out.push(`יש <code>print</code> בתוך ${c(f)}. הדפסות נשארות ב-<code>main</code>.`);
+    if (body[f].length > 26) out.push(`${c(f)} ארוכה (${body[f].length - 1} שורות). כדאי להוציא חלק לפונקציית עזר.`);
+    if (!roots.includes(f) && !mine.some(g => new RegExp('(?<![\\w.])' + f + '\\s*\\(').test(txt(g)))) out.push(`פונקציית העזר ${c(f)} לא נקראת מתוך הפתרון.`);
+    if (/[!=]=\s*(True|False)\b/.test(txt(f))) out.push(`ב-${c(f)} יש השוואה ל-True או False. מספיק <code>if x:</code> או <code>if not x:</code>.`); }
+  if (roots.length && !new RegExp('\\bcheck\\s*\\(').test((body.main || []).join('\n'))) out.push('ב-<code>main</code> אין אף בדיקה.');
+  return out;
+}
+async function runTests(e, code, all){
+  const rs = [], slow = {};
+  for (const t of e.tests) { const k = partOf(e, t); if (all && slow[k] > 1) { rs.push({t, r: {out: '', all: '', err: '', timeout: true}, ok: false}); continue; }
+    const r = await pyCall(code, (t.pre ? t.pre + '\n' : '') + 'print(repr(' + t.c + '))');
+    if (r.timeout) slow[k] = (slow[k] || 0) + 1;
+    rs.push({t, r, ok: !r.err && !r.timeout && (e.exact ? sameExact(t.out, r.out) : same(t.out, r.out))}); }
+  return rs;
+}
+async function gradeEx(e, code, fixed){
+  const empty = !code.trim() || code.trim() === e.vpl.trim();
+  const full = await py(code, []), syn = /^(Syntax|Indentation|Tab|Token|Parse)\w*Error/.test(full.err || '');
+  const pts = e.pts || [e.points], issues = empty || syn ? [] : ruleIssues(code, e), top = empty ? [] : topLevel(code);
+  const rs = empty || syn ? [] : await runTests(e, noMain(code), true), names = fnsOf(e);
+  const parts = names.map((f, i) => { const all = e.tests.filter(t => partOf(e, t) === i).length, ok = rs.filter(x => x.ok && partOf(e, x.t) === i).length;
+    let v = pts[i] * ok / all; const zero = issues.some(q => q.zero && (!q.f || q.f === f)), half = issues.some(q => q.half); if (zero) v = 0; else if (half) v /= 2;
+    return {f, max: pts[i], ok, all, v: pt(v), zero, half}; });
+  const crash = !empty && !syn && (!!full.err || !!full.timeout); let score = parts.reduce((a, p) => a + p.v, 0); const max = e.points * .75, cap = (crash || fixed) && score > max; if (cap) score = max;
+  return {score: pt(score), parts, empty, syn, crash, cap, fixed: !!fixed, err: syn || crash ? (full.timeout ? 'לולאה אינסופית' : String(full.err).trim().slice(0, 300)) : '', line: full.line || 0,
+    top: top.length ? top[0].slice(0, 80) : '', issues: issues.map(q => q.t), notes: empty || syn ? [] : styleNotes(code, e),
+    fails: rs.map((x, i) => ({i, ok: x.ok, got: x.r.timeout ? 'לולאה אינסופית' : x.r.err ? String(x.r.err).trim().slice(0, 200) : (x.r.out || '').trim().slice(0, 300)})).filter(x => !x.ok), code};
+}
+function viewMockDone(u, m, head, ex){
+  const qs = mQs(u, m), t = mockTotal(u, m), let_ = ['א','ב','ג','ד','ה','ו'];
+  const why = (e, r) => r.empty ? 'לא נפתרה' : r.syn ? 'הקוד לא רץ' : [r.cap ? 'קוד שלא רץ עד הסוף: עד 75%' : '', r.issues.length ? 'שבירת כלל' : '', r.fails.length ? (r.fails.length === 1 ? 'בדיקה אחת נכשלה' : `${r.fails.length} בדיקות נכשלו`) : ''].filter(Boolean).join(' · ') || 'מלא';
+  const weak = [...new Set(qs.filter(e => m.rep[e.id].score < e.points * .7).map(e => e.q))];
+  const rows = qs.map(e => { const r = m.rep[e.id]; return `<tr class="wk-row"><td><b>שאלה ${qNum(e)}</b><br>${QN[e.q][0]}</td><td>${r.parts.length > 1 ? r.parts.map((p, i) => `<div>${let_[i]}' <code>${p.f}</code></div>`).join('') : `<code>${r.parts[0].f}</code>`}</td><td style="white-space:nowrap">${r.parts.map(p => `<div>${r.empty || r.syn ? '–' : `${p.ok}/${p.all}`}</div>`).join('')}</td><td style="white-space:nowrap">${r.parts.map(p => `<div>${p.v}/${p.max}</div>`).join('')}</td><td><b>${r.score}/${e.points}</b><br>${why(e, r)}</td></tr>`; }).join('');
+  const rep = e => { const r = m.rep[e.id], c = [];
+    if (r.empty) c.push('<div class="hint"><b>השאלה הוגשה ריקה</b>במבחן כדאי לכתוב לפחות את מקרי הקצה: הם שווים נקודות.</div>');
+    if (r.syn || r.crash) c.push(`<div class="err"><b>${r.syn ? 'הקובץ לא רץ' : 'ההרצה נעצרה באמצע'}${r.line ? ' (שורה ' + r.line + ')' : ''}</b><pre>${esc(r.err)}</pre>${r.syn ? 'במבחן בודק אנושי היה קורא את הקוד ונותן עד 75%. כאן אי אפשר לבדוק קוד שלא רץ, אז תקן בעורך למטה <b>רק את השגיאה</b> ולחץ על הכפתור. הציון אחרי התיקון מוגבל ל-75%.<br><button class="btn pri" data-fix="' + e.id + '">בדיקה אחרי תיקון</button><span data-fixmsg="' + e.id + '" role="status"></span>' : 'קוד שלא רץ עד הסוף מקבל עד 75% מהשאלה.'}</div>`);
+    if (r.fixed) c.push('<div class="note">הציון הוא אחרי תיקון של שגיאת הרצה, ולכן מוגבל ל-75%.</div>');
+    if (r.issues.length) c.push(r.issues.map(q => `<div class="case rulec"><div><b>כלל:</b> ${q}</div></div>`).join(''));
+    if (r.top) c.push(`<div class="hint"><b>קוד מחוץ לפונקציה</b><code>${esc(r.top)}</code> במבחן זה מוריד 5 נקודות מהציון הסופי${m.only ? '. בניסיון של שאלה אחת זה לא ירד' : ''}.</div>`);
+    if (r.fails.length) c.push(`<div class="res"><div class="res-h f">הבדיקות שנכשלו (${r.fails.length} מתוך ${e.tests.length})</div>${r.fails.map(x => { const t = e.tests[x.i]; return `<div class="case"><div><div class="k">קריאה</div><pre>${esc(t.c)}</pre></div><div><div class="k">צפוי</div><pre>${esc(t.out)}</pre></div><div><div class="k">מה שחזר אצלך</div><pre>${esc(x.got) || '(אין)'}</pre></div></div>`; }).join('')}</div>`);
+    if (r.notes.length) c.push(`<div class="hint"><b>קריאות ויעילות (לא ירדו נקודות כאן, במבחן אולי כן)</b><ul style="margin:4px 0">${r.notes.map(n => `<li>${n}</li>`).join('')}</ul></div>`);
+    if (!c.length) c.push('<div class="res"><div class="res-h p">ניקוד מלא: כל הבדיקות עברו והכללים נשמרו</div></div>');
+    if (!r.empty) c.push(`<details class="kbd"><summary>הקוד שהגשת</summary><pre>${esc(r.code)}</pre></details>`);
+    return `<section class="sec"><h3>שאלה ${qNum(e)} · ${e.title} · ${r.score}/${e.points}</h3>${c.join('')}${exHTML(e)}</section>`; };
+  $('#view').innerHTML = head + `<div class="qscore" style="margin:14px 0"><span>${m.only ? 'שאלה ' + qNum(qs[0]) : 'ציון'}: <b>${t.score}</b> מתוך ${t.total}${m.only ? ` (${Math.round(t.score / t.total * 100)}%)` : ''}</span><span>זמן: <span dir="ltr">${clock(m.end - m.start)}</span></span><button class="btn" id="mAgain">ניסיון חדש</button></div>
+    <div class="scroll"><table class="mrep"><thead><tr><th>שאלה</th><th>פונקציה</th><th>בדיקות</th><th>נקודות</th><th>סך הכול</th></tr></thead><tbody>${rows}${t.top ? '<tr><td colspan="4">קוד מחוץ לפונקציה</td><td><b dir="ltr">−5</b></td></tr>' : ''}</tbody></table></div>
+    ${weak.length ? `<div class="box" style="margin-top:16px"><b>מה לחזק:</b> ${weak.map(q => `<a href="#${CH[q][0]}">${CH[q][1]}</a>`).join(' · ')}</div>` : ''}
+    <p class="note">ציון משוער לפי בדיקות אוטומטיות וכללי המבחן. בודק אנושי עשוי לתת קצת יותר על דרך נכונה, או להוריד על קריאות ויעילות. תיקונים למטה לא משנים את הציון.</p>${qs.map(rep).join('')}${histHTML(m)}`;
+  bindAll(qs);
+  $('#mAgain').onclick = () => { mockQ.fresh = u.id; route(); window.scrollTo(0, 0); };
+  $('#view').querySelectorAll('[data-fix]').forEach(b => b.onclick = async () => { const e = exById[b.dataset.fix], msg = $(`[data-fixmsg="${e.id}"]`); b.disabled = true; msg.textContent = ' בודק…';
+    const r = await gradeEx(e, S.code[e.id] || '', true); b.disabled = false;
+    if (r.syn || r.empty) { msg.textContent = ' הקוד עדיין לא רץ' + (r.line ? ' (שורה ' + r.line + ')' : '') + ': ' + r.err; return; }
+    m.rep[e.id] = r; const t = mockTotal(u, m), h = m.hist && m.hist[m.hist.length - 1]; if (h) h.score = t.score; keepScores(u, m); mSave(m); route(); });
 }
 
 /* ---------------- exam rules: things the tests cannot see ---------------- */
@@ -296,14 +446,6 @@ function ruleIssues(code, e){
   if (R.ban) for (const b of R.ban) if (!(b in body) && new RegExp('\\b' + b + '\\s*\\(').test(all)) out.push({half: true, t: `השתמשת ב-<code>${b}</code>, והשאלה אוסרת את זה.`});
   if (R.use && !R.use.some(b => new RegExp('\\b' + b + '\\s*\\(').test(all))) out.push({half: true, t: `הפתרון לא משתמש בפונקציות המובנות (כאן מתאימה <code>${R.use[0]}</code>). במבחן פתרון ידני מקבל ניקוד חלקי.`});
   return out;
-}
-function scoreEx(e, rs, issues){
-  const fs = [...e.starter.matchAll(/^def (\w+)/gm)].map(x => x[1]); const part = e.points / fs.length; let sum = 0;
-  fs.forEach((f, i) => { const mine = rs.filter(x => { const s = (x.t.x || '') + x.t.c; let k = 0; fs.forEach((g, j) => { if (new RegExp('\\b' + g + '\\(').test(s)) k = j; }); return k === i; });
-    const tot = e.tests.filter(t => { const s = (t.x || '') + t.c; let k = 0; fs.forEach((g, j) => { if (new RegExp('\\b' + g + '\\(').test(s)) k = j; }); return k === i; }).length;
-    let v = tot ? part * mine.filter(x => x.ok).length / tot : 0;
-    if (issues.some(q => q.zero && (!q.f || q.f === f))) v = 0; else if (issues.some(q => q.half)) v /= 2; sum += v; });
-  return Math.round(sum);
 }
 
 /* ---------------- exercises ---------------- */
@@ -574,7 +716,7 @@ function bindEx(e){
     let r;
     if (e.fn) r = await py(ta.value.replace(/\s+$/, '') + '\n\n' + R('stdin').value, []);
     else { const inputs = R('stdin').value.replace(/\r/g, '').split('\n'); while (inputs.length && inputs[inputs.length - 1] === '') inputs.pop(); r = await py(ta.value, inputs); }
-    const empty = !r.err && !r.timeout && !(r.all || '').trim();
+    const empty = !r.err && !r.timeout && !(r.all || '').trim() && !root.closest('.mocking');
     const why = !empty ? '' : e.fn ? '<div class="hint"><b>אין פלט</b>פונקציה רצה רק כשקוראים לה, ומשהו מופיע על המסך רק עם print. כתוב בתיבה "קריאות להרצה" שורה כמו <code>print(' + esc(e.tests[0].c) + ')</code>.</div>' : /^def\s/m.test(ta.value) && !/^[A-Za-z_]\w*\s*\(/m.test(ta.value.replace(/^(def|if|for|while|elif|else|return|print)\b.*$/gm, '')) ? '<div class="hint"><b>אין פלט</b>הקוד רק מגדיר פונקציות ולא קורא להן. הוסף בסוף שורה בלי הזחה, למשל <code>main()</code>.</div>' : '';
     out.innerHTML = `<div class="lab"><span>פלט</span></div><pre>${esc(r.all || '') || '<span style="opacity:.6">(אין פלט)</span>'}</pre>${errHTML(r)}${why}`;
   }
@@ -585,7 +727,6 @@ function bindEx(e){
     const rs = [];
     for (const t of e.tests) { const r = t.c != null ? await pyCall(ta.value, (t.pre ? t.pre + '\n' : '') + (t.eq ? 'r__ = (' + t.c + ')\nprint(repr(r__))\nprint("@@EQ@@", r__ == (' + t.out + '))' : 'print(repr(' + t.c + '))')) : await py(ta.value, t.in); let eqOk = null; if (t.eq) { const k = (r.out || '').indexOf('@@EQ@@'); if (k >= 0) { eqOk = /True/.test(r.out.slice(k)); r.out = r.all = r.out.slice(0, k); } else eqOk = false; } const strict = t.eq ? !r.err && eqOk : !r.err && (e.exact ? sameExact(t.out, r.out) : same(t.out, r.out)); const soft = !strict && !r.err && !r.timeout && t.c == null && !e.exact && nearSame(t.out, r.out || ''); rs.push({t, r, ok: strict || soft, soft}); if (r.timeout) break; }
     const issues = ruleIssues(ta.value, e); const testsOk = rs.length === e.tests.length && rs.every(x => x.ok); const all = testsOk && !issues.length;
-    if (e.points) { S.quiz['q' + e.id] = {score: scoreEx(e, rs, issues), total: e.points}; save(); }
     if (all && (!st.pass || st.redo)) { st.saw = !!(st.saw || st.hints > 0 || st.sol); st.pass = true; st.redo = false; st.r = Math.max(Date.now(), (st.r || 0) + 1); st.at = Date.now(); save(); }
     const bd = R('badge'); bd.textContent = st.pass && !st.redo ? '✓ עבר' : 'לא עבר'; bd.classList.toggle('no', !st.pass || !!st.redo);
     refreshProgress();
