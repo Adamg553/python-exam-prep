@@ -261,7 +261,7 @@ function viewMocks(id, ex){
   <div class="sec"><h3>שאלה אחת, בתנאי מבחן</h3><p class="note" style="margin-top:-4px">למי שעוד לא סיים את כל החומר: בוחרים נושא שכבר נלמד ופותרים רק אותו, עם שעון יחסי לניקוד. כדאי להשאיר לפחות שני מבחנים שלמים שלא נגעת בהם לסוף ההכנה.</p>
   <div class="scroll"><table><tbody>${[2, 3, 4, 1].map(q => `<tr><th>${QN[q][0]}<br><span style="font-weight:400">${QN[q][1]} נק'</span></th>${us.map(u => cell(u.exercises.find(e => e.q === q))).join('')}</tr>`).join('')}</tbody></table></div></div>
   <div class="sec"><h3>איך הציון מחושב</h3><ul class="rules">
-    <li><b>בדיקות נסתרות:</b> כל סעיף נבדק לבד על קלטים שלא רואים מראש, והנקודות שלו ניתנות לפי כמה מהן עברו.</li>
+    <li><b>בדיקות נסתרות:</b> כל סעיף נבדק לבד, גם על הבדיקות שב-<code>main</code> וגם על כמה נוספות שלא רואים מראש. הנקודות שלו ניתנות לפי כמה מהן עברו.</li>
     <li><b>כללי השאלה:</b> רקורסיה עם לולאה או בלי קריאה עצמית מקבלת 0, וגם סעיף שחייב לקרוא לסעיף קודם ולא קורא. פתרון רקורסיבי עם חיתוך, או מחרוזות בלי הפונקציות המובנות, מקבל חצי.</li>
     <li><b>קוד שלא רץ:</b> לכל היותר 75% מנקודות השאלה.</li>
     <li><b>קוד מחוץ לפונקציה:</b> 5 נקודות פחות מהציון הסופי.</li>
@@ -269,7 +269,7 @@ function viewMocks(id, ex){
   <div class="sec"><h3>איך עובדים בזמן המבחן</h3><ol class="steps">
     <li><b>קרא את כל ארבע השאלות</b> והתחל מזו שאתה הכי בטוח בה. אין חובה לפתור לפי הסדר.</li>
     <li><b>חלק את הזמן לפי הנקודות:</b> השאלה של 35 נק' שווה בערך שליש מהזמן, ושאלת המחרוזות (15 נק') בערך שביעית.</li>
-    <li><b>לפני הקוד, שלוש תשובות:</b> מה מחזירים כשריק, כשלא נמצא ובשוויון. אחר כך כתוב אותן כבדיקות ב-<code>main</code>.</li>
+    <li><b>לפני הקוד, שלוש תשובות:</b> מה מחזירים כשריק, כשלא נמצא ובשוויון. אחר כך בדוק מה חסר ב-<code>main</code> והוסף.</li>
     <li><b>נתקעת בסעיף א'?</b> עבור לסעיף ב' וקרא לסעיף א' כאילו הוא עובד. הנקודות של ב' נפרדות.</li>
     <li><b>עדיף פתרון חלקי שרץ</b> על פתרון שלם עם שגיאה. הרץ כל כמה דקות.</li></ol></div>
   <div class="sec"><h3>המבחנים האמיתיים</h3><p>השאלונים והפתרונות נמצאים <a href="https://www.kerenkalif.co.il/exams/10116" target="_blank" rel="noopener">באתר של קרן כליף</a>. פתור כל מבחן ב-PyCharm עם שעון, ורק אחר כך פתח את הפתרון. התחל מהישנים ושמור את החדשים לסוף, כי הם הכי קרובים למבחן שלך. רשום כאן את הציון.</p>
@@ -291,7 +291,7 @@ function viewMockStart(u, m, head, ex){
     <div class="box"><h3 style="font-size:18px">מה פותרים</h3><div class="mpick" role="group" aria-label="מה פותרים"><button class="btn" data-o="">כל המבחן · 100 נק'</button>${u.exercises.map(e => `<button class="btn" data-o="${e.id}">שאלה ${qNum(e)} · ${QN[e.q][0]} · ${e.points} נק'</button>`).join('')}</div>
       <h3 style="font-size:18px;margin-top:16px"><label for="mDur">כמה זמן</label></h3><select id="mDur" class="msel"></select>
       <p class="note">משך המבחן לא כתוב בשאלונים, אז בחר לפי מה שהמרצה אמר. בסוף הזמן המבחן מוגש לבד.</p>
-      <ul class="rules"><li>רק דף הנוסחאות לידך.</li><li>בכל קובץ יש <code>check</code> ו-<code>main</code> עם הדוגמאות מהשאלה. את מקרי הקצה מוסיפים לבד, ורק בתוך <code>main</code>.</li><li>"הרץ" מראה רק את מה ש-<code>main</code> מדפיסה: OK או FAIL.</li><li>הקוד נשמר תוך כדי. השעון ממשיך גם אם סוגרים את הדף.</li></ul>
+      <ul class="rules"><li>רק דף הנוסחאות לידך.</li><li>בכל קובץ יש <code>check</code> ו-<code>main</code> עם הדוגמאות ורוב מקרי הקצה. בדיקות נוספות משלך כותבים רק בתוך <code>main</code>.</li><li>"הרץ" מראה רק את מה ש-<code>main</code> מדפיסה: OK או FAIL.</li><li>הקוד נשמר תוך כדי. השעון ממשיך גם אם סוגרים את הדף.</li></ul>
       <button class="btn pri" id="mStart">להתחיל</button>${m.end && m.rep ? ' <button class="btn" id="mLast">לדוח של הניסיון האחרון</button>' : ''}</div>${histHTML(m)}`;
   const paint = () => { $('#view').querySelectorAll('[data-o]').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === only));
     const e = exById[only], full = e ? qmin(e) : FULL_MIN;
@@ -299,7 +299,7 @@ function viewMockStart(u, m, head, ex){
   let armed = false; $('.mpick').onclick = ev => { const b = ev.target.closest('[data-o]'); if (b) { only = b.dataset.o; paint(); } }; paint();
   if ($('#mLast')) $('#mLast').onclick = () => { go('u' + u.id.replace('.', '-')); };
   $('#mStart').onclick = ev => { const qs = u.exercises.filter(e => !only || e.id === only);
-    const old = qs.some(e => { const c = (S.code[e.id] || '').trim(); return c && c !== e.starter.trim() && c !== e.vpl.trim(); });
+    const old = qs.some(e => { const c = (S.code[e.id] || '').trim(); return c && c !== e.starter.trim() && c !== e.vpl.trim() && c !== e.vpl.replace(e.main, () => e.mainOld).trim(); });
     if (old && !armed) { armed = true; ev.target.textContent = 'הקוד הקודם בשאלות האלה יימחק. להתחיל?'; return; }
     qs.forEach(e => { S.code[e.id] = e.vpl; S.codeT[e.id] = Date.now(); delete S.code[e.id + '#calls']; Object.assign(exState(e.id), {sol: false, hints: 0}); });
     S.mock[u.id] = {start: Date.now(), dur: +$('#mDur').value, only, hist: m.hist || []}; mSave(S.mock[u.id]); mockQ[u.id] = qs[0].id; go('u' + u.id.replace('.', '-')); window.scrollTo(0, 0); };
@@ -308,6 +308,8 @@ const histHTML = m => (m.hist || []).length ? `<div class="sec"><h3>ניסיונ
 function viewMockOn(u, m, head, ex){
   const qs = mQs(u, m), end = m.dur ? m.start + m.dur * 6e4 : 0;
   if (end && Date.now() >= end) { submitMock(u, m); return; }
+  /* an exam that was opened with the short main gets the full one, if its main was not edited */
+  qs.forEach(e => { const c = S.code[e.id]; if (c && c.includes(e.mainOld) && !c.includes(e.main)) { S.code[e.id] = c.replace(e.mainOld, () => e.main); S.codeT[e.id] = Date.now(); save(); } });
   if (ex && qs.includes(ex)) mockQ[u.id] = ex.id;
   if (!qs.some(e => e.id === mockQ[u.id])) mockQ[u.id] = qs[0].id;
   $('#view').innerHTML = head + `<div class="mbar"><span>${m.dur ? 'נשאר' : 'עבר'}: <b id="mClock" dir="ltr"></b></span>${qs.length > 1 ? `<span class="mnav">${qs.map(e => `<button class="btn" data-q="${e.id}">שאלה ${qNum(e)} · ${e.points}</button>`).join('')}</span>` : ''}<button class="btn pri" id="mEnd">הגשה</button></div>
@@ -492,11 +494,17 @@ function exHTML(e){
     </div></div>`;
 }
 
+let edCopy = null;
+function edHeight(ta){
+  const w = ta.offsetWidth; if (!w) return 0;
+  if (!edCopy) { edCopy = document.createElement('textarea'); edCopy.className = 'ed'; edCopy.tabIndex = -1; edCopy.setAttribute('aria-hidden', 'true'); edCopy.style.cssText = 'position:fixed;top:0;left:-9999px;visibility:hidden;height:0;min-height:0;overflow:hidden;resize:none'; document.body.appendChild(edCopy); }
+  edCopy.style.width = w + 'px'; edCopy.value = ta.value; return Math.max(220, edCopy.scrollHeight + 4);
+}
 function bindEx(e){
   const root = document.getElementById('ex-' + e.id.replaceAll('.', '-'));
   const R = n => root.querySelector(`[data-r="${n}"]`);
   const ta = R('code'); const st = exState(e.id);
-  const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(220, ta.scrollHeight + 4) + 'px'; };
+  const fit = () => { const h = edHeight(ta); if (h && ta.style.height !== h + 'px') ta.style.height = h + 'px'; };
   fit(); ta.fit = fit;
   ta.addEventListener('input', () => { S.code[e.id] = ta.value; S.codeT[e.id] = Date.now(); save(); fit(); });
   if (e.fn) R('stdin').addEventListener('input', () => { S.code[e.id + '#calls'] = R('stdin').value; S.codeT[e.id + '#calls'] = Date.now(); save(); });
